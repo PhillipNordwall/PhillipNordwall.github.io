@@ -32,6 +32,7 @@
         aspect-ratio: 1;
         border-radius: 50%;
         background: #ffd166;
+        opacity: 0.5;
       }
 
       nav {
@@ -99,6 +100,24 @@
         margin: 0.65rem 0 0;
       }
 
+      #key-legend {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.2rem 0.6rem;
+        margin: 0.65rem 0 0;
+      }
+
+      #key-legend dt { font-weight: 600; }
+      #key-legend dd { margin: 0; }
+
+      kbd {
+        padding: 0 0.3rem;
+        border: 1px solid #657893;
+        border-radius: 0.25rem;
+        background: #304762;
+        font: inherit;
+      }
+
       #physics-readout {
         white-space: pre-wrap;
         overflow-wrap: anywhere;
@@ -130,7 +149,15 @@
         <div class="energy-track" aria-hidden="true"><div class="energy-bar" style="--bar-color: #8ddbd0"></div></div>
       </div>
       <p id="mouse-repulsion">Mouse repulsion off (Q)</p>
-      <pre id="physics-readout" aria-label="Physics values" hidden></pre>
+      <pre id="physics-readout" aria-label="Physics values"></pre>
+      <dl id="key-legend" aria-label="Controls">
+        <dt><kbd>Q</kbd></dt><dd>Toggle mouse repulsion</dd>
+        <dt><kbd>Space</kbd></dt><dd>Pause / resume</dd>
+        <dt><kbd>&gt;</kbd> <kbd>&lt;</kbd></dt><dd>Speed up / slow down</dd>
+        <dt><kbd>+</kbd> <kbd>-</kbd></dt><dd>Add / remove a ball</dd>
+        <dt><kbd>Wheel</kbd></dt><dd>Scale force strength</dd>
+        <dt><kbd>0</kbd></dt><dd>Reset force strength</dd>
+      </dl>
     </section>
     <script>
       const playfield = document.querySelector('#playfield');
@@ -457,7 +484,7 @@
         }
         drawField();
         updateEnergyChart(energy);
-        if (!readout.hidden) updateReadout();
+        updateReadout();
         requestAnimationFrame(animate);
       }
 
@@ -473,10 +500,6 @@
         forceScale = Math.max(0.01, Math.min(100, forceScale * 1.1 ** -Math.sign(event.deltaY)));
       }, { passive: true });
       window.addEventListener('keydown', (event) => {
-        if (event.key === 'Shift') {
-          updateReadout();
-          readout.hidden = false;
-        }
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         if (event.key.toLowerCase() === 'q' && !event.repeat) {
           mouseRepulsionEnabled = !mouseRepulsionEnabled;
@@ -502,9 +525,6 @@
           forceScale = 1;
         }
       });
-      window.addEventListener('keyup', (event) => {
-        if (event.key === 'Shift') readout.hidden = !event.shiftKey;
-      });
       window.addEventListener('pointermove', (event) => {
         if (event.pointerType === 'mouse') {
           pointer = { x: event.clientX, y: event.clientY };
@@ -513,7 +533,6 @@
       document.documentElement.addEventListener('pointerleave', () => { pointer = null; });
       window.addEventListener('blur', () => {
         pointer = null;
-        readout.hidden = true;
       });
       requestAnimationFrame(animate);
 
