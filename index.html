@@ -28,7 +28,7 @@
 
       .ball {
         position: absolute;
-        width: min(48px, 30vmin);
+        width: calc(min(48px, 30vmin) * var(--ball-scale, 0.75));
         aspect-ratio: 1;
         border-radius: 50%;
         background: #ffd166;
@@ -159,6 +159,7 @@
         <dt class="extra"><kbd>&gt;</kbd> <kbd>&lt;</kbd></dt><dd class="extra">Speed up / slow down</dd>
         <dt class="extra"><kbd>+</kbd> <kbd>-</kbd></dt><dd class="extra">Add / remove a ball</dd>
         <dt class="extra"><kbd>/</kbd> <kbd>\</kbd></dt><dd class="extra">Decrease / increase disc opacity</dd>
+        <dt class="extra"><kbd>,</kbd> <kbd>.</kbd></dt><dd class="extra">Make discs smaller / bigger</dd>
         <dt class="extra"><kbd>Wheel</kbd></dt><dd class="extra">Scale force strength</dd>
         <dt class="extra"><kbd>0</kbd></dt><dd class="extra">Reset force strength</dd>
       </dl>
@@ -172,6 +173,7 @@
       const readout = document.querySelector('#physics-readout');
       const legend = document.querySelector('#key-legend');
       let ballOpacity = 0.5;
+      let ballScale = 0.75;
       function showControls(visible) {
         legend.classList.toggle('open', visible);
         readout.hidden = !visible;
@@ -526,6 +528,7 @@
           `Attraction  ${(forceScale * attraction).toFixed(0)}`,
           `Force law   ∝ ${inverseAttraction ? '1/r' : '1/r²'}`,
           `Edges       ${wrapEnabled ? 'Wrap (torus)' : 'Bounce'}`,
+          `Ball size   ${Math.round(ballScale * 100)}%`,
           `Opacity     ${Math.round(ballOpacity * 100)}%`,
           `Repulsion   ${mouseRepulsionEnabled ? (forceScale * repulsion).toFixed(0) : 'Off'}`,
           `Speed range ${speedRange}`,
@@ -621,6 +624,12 @@
         if (event.key === '/' || event.key === '\\') {
           ballOpacity = Math.max(0.05, Math.min(1, ballOpacity + (event.key === '\\' ? 0.05 : -0.05)));
           document.documentElement.style.setProperty('--ball-opacity', ballOpacity.toFixed(2));
+        }
+        if (event.key === ',' || event.key === '.') {
+          ballScale = Math.max(0.2, Math.min(3, ballScale * (event.key === '.' ? 1.1 : 1 / 1.1)));
+          document.documentElement.style.setProperty('--ball-scale', ballScale.toFixed(3));
+          measure();
+          render();
         }
         if (event.key === '+') addBall();
         if (event.key === '-') removeBall();
