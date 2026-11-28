@@ -152,7 +152,7 @@
             <pre id="physics-readout" aria-label="Physics values" hidden></pre>
       <dl id="key-legend" aria-label="Controls">
         <dt><kbd>&lt;Shift&gt;</kbd></dt><dd>Hold to show controls</dd>
-        <dt class="extra"><kbd>T</kbd></dt><dd class="extra">Attraction law: 1/r² / 1/r</dd>
+        <dt class="extra"><kbd>T</kbd></dt><dd id="attraction-law" class="extra">Toggle attraction law (now: force ∝ 1/r²)</dd>
         <dt class="extra"><kbd>Q</kbd></dt><dd id="mouse-repulsion" class="extra">Mouse repulsion off</dd>
         <dt class="extra"><kbd>Space</kbd></dt><dd class="extra">Pause / resume</dd>
         <dt class="extra"><kbd>&gt;</kbd> <kbd>&lt;</kbd></dt><dd class="extra">Speed up / slow down</dd>
@@ -198,6 +198,7 @@
       let pointer = null;
       let mouseRepulsionEnabled = false;
       let inverseAttraction = false;
+      const attractionLawStatus = document.querySelector('#attraction-law');
       let previousTime;
       let paused = false;
 
@@ -466,7 +467,8 @@
         const values = [
           `Balls       ${balls.length}`,
           `Force scale ${forceScale.toFixed(2)}×`,
-          `Attraction  ${(forceScale * attraction).toFixed(0)} (${inverseAttraction ? '1/r' : '1/r²'})`,
+          `Attraction  ${(forceScale * attraction).toFixed(0)}`,
+          `Force law   ∝ ${inverseAttraction ? '1/r' : '1/r²'}`,
           `Opacity     ${Math.round(ballOpacity * 100)}%`,
           `Repulsion   ${mouseRepulsionEnabled ? (forceScale * repulsion).toFixed(0) : 'Off'}`,
           `Speed range ${speedRange}`,
@@ -537,6 +539,7 @@
         }
         if (event.key.toLowerCase() === 't' && !event.repeat) {
           inverseAttraction = !inverseAttraction;
+          attractionLawStatus.textContent = `Toggle attraction law (now: force ∝ ${inverseAttraction ? '1/r' : '1/r²'})`;
         }
         if (event.key === ' ') {
           event.preventDefault();
