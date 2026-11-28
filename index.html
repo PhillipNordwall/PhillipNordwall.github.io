@@ -96,7 +96,7 @@
         background: var(--bar-color);
       }
 
-      #mouse-repulsion, #physics-readout {
+      #physics-readout {
         margin: 0.65rem 0 0;
       }
 
@@ -149,11 +149,10 @@
         <span>Total</span><span class="energy-value"></span>
         <div class="energy-track" aria-hidden="true"><div class="energy-bar" style="--bar-color: #8ddbd0"></div></div>
       </div>
-      <p id="mouse-repulsion">Mouse repulsion off (Q)</p>
-      <pre id="physics-readout" aria-label="Physics values"></pre>
+            <pre id="physics-readout" aria-label="Physics values"></pre>
       <dl id="key-legend" aria-label="Controls">
         <dt><kbd>&lt;Shift&gt;</kbd></dt><dd>Hold to show controls</dd>
-        <dt class="extra"><kbd>Q</kbd></dt><dd class="extra">Toggle mouse repulsion</dd>
+        <dt class="extra"><kbd>Q</kbd></dt><dd id="mouse-repulsion" class="extra">Mouse repulsion off</dd>
         <dt class="extra"><kbd>Space</kbd></dt><dd class="extra">Pause / resume</dd>
         <dt class="extra"><kbd>&gt;</kbd> <kbd>&lt;</kbd></dt><dd class="extra">Speed up / slow down</dd>
         <dt class="extra"><kbd>+</kbd> <kbd>-</kbd></dt><dd class="extra">Add / remove a ball</dd>
@@ -416,9 +415,20 @@
         return { kinetic, potential };
       }
 
+      // The bar scale only ratchets upward while the total is unchanged, so the
+      // Total bar stays put and Kinetic/Potential trade off against it.
+      let chartTotal = 0;
+      let chartScale = 1;
+
       function updateEnergyChart({ kinetic, potential }) {
         const energies = [kinetic, potential, kinetic + potential];
-        const maxMagnitude = Math.max(1, ...energies.map(Math.abs));
+        const total = energies[2];
+        if (Math.abs(total - chartTotal) > 1e-3 * Math.max(1, Math.abs(chartTotal))) {
+          chartTotal = total;
+          chartScale = 1;
+        }
+        chartScale = Math.max(chartScale, ...energies.map(Math.abs));
+        const maxMagnitude = chartScale;
         energies.forEach((energy, index) => {
           const { value, bar } = energyRows[index];
           const label = energyFormat.format(energy);
@@ -509,7 +519,7 @@
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         if (event.key.toLowerCase() === 'q' && !event.repeat) {
           mouseRepulsionEnabled = !mouseRepulsionEnabled;
-          mouseRepulsionStatus.textContent = `Mouse repulsion ${mouseRepulsionEnabled ? 'on' : 'off'} (Q)`;
+          mouseRepulsionStatus.textContent = `Mouse repulsion ${mouseRepulsionEnabled ? 'on' : 'off'}`;
         }
         if (event.key === ' ') {
           event.preventDefault();
