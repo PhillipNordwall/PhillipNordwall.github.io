@@ -32,7 +32,7 @@
         aspect-ratio: 1;
         border-radius: 50%;
         background: #ffd166;
-        opacity: 0.5;
+        opacity: var(--ball-opacity, 0.5);
       }
 
       nav {
@@ -107,6 +107,7 @@
         margin: 0.65rem 0 0;
       }
 
+      #key-legend:not(.open) .extra { display: none; }
       #key-legend dt { font-weight: 600; }
       #key-legend dd { margin: 0; }
 
@@ -151,12 +152,14 @@
       <p id="mouse-repulsion">Mouse repulsion off (Q)</p>
       <pre id="physics-readout" aria-label="Physics values"></pre>
       <dl id="key-legend" aria-label="Controls">
-        <dt><kbd>Q</kbd></dt><dd>Toggle mouse repulsion</dd>
-        <dt><kbd>Space</kbd></dt><dd>Pause / resume</dd>
-        <dt><kbd>&gt;</kbd> <kbd>&lt;</kbd></dt><dd>Speed up / slow down</dd>
-        <dt><kbd>+</kbd> <kbd>-</kbd></dt><dd>Add / remove a ball</dd>
-        <dt><kbd>Wheel</kbd></dt><dd>Scale force strength</dd>
-        <dt><kbd>0</kbd></dt><dd>Reset force strength</dd>
+        <dt><kbd>&lt;Shift&gt;</kbd></dt><dd>Hold to show controls</dd>
+        <dt class="extra"><kbd>Q</kbd></dt><dd class="extra">Toggle mouse repulsion</dd>
+        <dt class="extra"><kbd>Space</kbd></dt><dd class="extra">Pause / resume</dd>
+        <dt class="extra"><kbd>&gt;</kbd> <kbd>&lt;</kbd></dt><dd class="extra">Speed up / slow down</dd>
+        <dt class="extra"><kbd>+</kbd> <kbd>-</kbd></dt><dd class="extra">Add / remove a ball</dd>
+        <dt class="extra"><kbd>/</kbd> <kbd>\</kbd></dt><dd class="extra">Decrease / increase disc opacity</dd>
+        <dt class="extra"><kbd>Wheel</kbd></dt><dd class="extra">Scale force strength</dd>
+        <dt class="extra"><kbd>0</kbd></dt><dd class="extra">Reset force strength</dd>
       </dl>
     </section>
     <script>
@@ -166,6 +169,8 @@
       let grid = [];
       let spacing;
       const readout = document.querySelector('#physics-readout');
+      const legend = document.querySelector('#key-legend');
+      let ballOpacity = 0.5;
       const mouseRepulsionStatus = document.querySelector('#mouse-repulsion');
       const energyRows = Array.from(document.querySelectorAll('.energy-row'), (row) => ({
         value: row.querySelector('.energy-value'),
@@ -500,6 +505,7 @@
         forceScale = Math.max(0.01, Math.min(100, forceScale * 1.1 ** -Math.sign(event.deltaY)));
       }, { passive: true });
       window.addEventListener('keydown', (event) => {
+        if (event.key === 'Shift') legend.classList.add('open');
         if (event.ctrlKey || event.metaKey || event.altKey) return;
         if (event.key.toLowerCase() === 'q' && !event.repeat) {
           mouseRepulsionEnabled = !mouseRepulsionEnabled;
@@ -519,11 +525,18 @@
             ball.vy *= speedFactor;
           }
         }
+        if (event.key === '/' || event.key === '\\') {
+          ballOpacity = Math.max(0.05, Math.min(1, ballOpacity + (event.key === '\\' ? 0.05 : -0.05)));
+          document.documentElement.style.setProperty('--ball-opacity', ballOpacity.toFixed(2));
+        }
         if (event.key === '+') addBall();
         if (event.key === '-') removeBall();
         if (event.key === '0') {
           forceScale = 1;
         }
+      });
+      window.addEventListener('keyup', (event) => {
+        if (event.key === 'Shift') legend.classList.toggle('open', event.shiftKey);
       });
       window.addEventListener('pointermove', (event) => {
         if (event.pointerType === 'mouse') {
@@ -533,6 +546,7 @@
       document.documentElement.addEventListener('pointerleave', () => { pointer = null; });
       window.addEventListener('blur', () => {
         pointer = null;
+        legend.classList.remove('open');
       });
       requestAnimationFrame(animate);
 
