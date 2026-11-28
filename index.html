@@ -152,6 +152,7 @@
             <pre id="physics-readout" aria-label="Physics values" hidden></pre>
       <dl id="key-legend" aria-label="Controls">
         <dt><kbd>&lt;Shift&gt;</kbd></dt><dd>Hold to show controls</dd>
+        <dt class="extra"><kbd>W</kbd></dt><dd id="wrap-status" class="extra">Toggle edges (now: wrap)</dd>
         <dt class="extra"><kbd>T</kbd></dt><dd id="attraction-law" class="extra">Toggle attraction law (now: force ∝ 1/r²)</dd>
         <dt class="extra"><kbd>Q</kbd></dt><dd id="mouse-repulsion" class="extra">Mouse repulsion off</dd>
         <dt class="extra"><kbd>Space</kbd></dt><dd class="extra">Pause / resume</dd>
@@ -198,6 +199,16 @@
       let pointer = null;
       let mouseRepulsionEnabled = false;
       let inverseAttraction = false;
+      // Wrapping makes the playfield a torus. Separations use the nearest periodic
+      // image, and forces are shifted to zero at half the shorter side so energy
+      // stays conserved when the nearest image changes.
+      let wrapEnabled = true;
+      const wrapStatus = document.querySelector('#wrap-status');
+      const wrapDelta = (delta, size) => wrapEnabled ? delta - size * Math.round(delta / size) : delta;
+      const wrapX = (dx) => wrapDelta(dx, playfield.clientWidth);
+      const wrapY = (dy) => wrapDelta(dy, playfield.clientHeight);
+      const forceRange = () =>
+        wrapEnabled ? Math.min(playfield.clientWidth, playfield.clientHeight) / 2 : Infinity;
       const attractionLawStatus = document.querySelector('#attraction-law');
       let previousTime;
       let paused = false;
@@ -227,37 +238,45 @@
           })));
       }
 
-      // Divide by distance once for direction and twice for inverse-square strength.
-      // The cutoff caps the strength near a source. potentialFactor integrates this same law.
-      // With inverseForce the strength falls off as 1/r instead, matching at the cutoff.
-      function fieldFactor(dx, dy, strength, cutoff, inverseForce = false) {
-        const squared = dx * dx + dy * dy;
-        if (squared === 0) return 0;
-        const distance = Math.sqrt(squared);
+      // Unit-strength capped force magnitude. The cutoff caps the strength near a
+      // source. With inverseForce the strength falls off as 1/r instead of 1/r²,
+      // matching at the cutoff. potentialFactor integrates this same law.
+      function lawForce(distance, cutoff, inverseForce) {
         return inverseForce
-          ? strength / (cutoff * distance * Math.max(distance, cutoff))
-          : strength / (distance * Math.max(squared, cutoff * cutoff));
+          ? 1 / (cutoff * Math.max(distance, cutoff))
+          : 1 / Math.max(distance * distance, cutoff * cutoff);
+      }
+
+      // Returns force magnitude / distance, so it can multiply (dx, dy) directly.
+      // Beyond range the force is zero, and it is shifted to be continuous there.
+      function fieldFactor(dx, dy, strength, cutoff, inverseForce = false, range = Infinity) {
+        const distance = Math.hypot(dx, dy);
+        if (distance === 0 || distance >= range) return 0;
+        let magnitude = lawForce(distance, cutoff, inverseForce);
+        if (range !== Infinity) magnitude -= lawForce(range, cutoff, inverseForce);
+        return strength * magnitude / distance;
       }
 
       function drawField() {
         if (!brush) return;
         const radius = diameter / 2;
         const limit = spacing * 0.9;
+        const range = forceRange();
         for (const row of grid) {
           for (const point of row) {
             let ax = 0;
             let ay = 0;
             for (const ball of balls) {
-              const dx = ball.x + radius - point.x;
-              const dy = ball.y + radius - point.y;
-              const factor = fieldFactor(dx, dy, attraction, diameter, inverseAttraction);
+              const dx = wrapX(ball.x + radius - point.x);
+              const dy = wrapY(ball.y + radius - point.y);
+              const factor = fieldFactor(dx, dy, attraction, diameter, inverseAttraction, range);
               ax += dx * factor;
               ay += dy * factor;
             }
             if (mouseRepulsionEnabled && pointer) {
-              const dx = point.x - pointer.x;
-              const dy = point.y - pointer.y;
-              const factor = fieldFactor(dx, dy, repulsion, radius);
+              const dx = wrapX(point.x - pointer.x);
+              const dy = wrapY(point.y - pointer.y);
+              const factor = fieldFactor(dx, dy, repulsion, radius, false, range);
               ax += dx * factor;
               ay += dy * factor;
             }
@@ -291,6 +310,14 @@
           vx: initialSpeed * Math.cos(direction),
           vy: initialSpeed * Math.sin(direction),
         };
+        // Ghost copies show the part of a ball that wraps across an edge.
+        ball.ghosts = [[1, 0], [0, 1], [1, 1]].map(([gx, gy]) => {
+          const ghost = document.createElement('div');
+          ghost.className = 'ball';
+          ghost.style.display = 'none';
+          playfield.append(ghost);
+          return { element: ghost, gx, gy };
+        });
         balls.push(ball);
         playfield.append(element);
         if (balls.length === 1) measure();
@@ -310,9 +337,17 @@
         const index = Math.floor(Math.random() * balls.length);
         const [ball] = balls.splice(index, 1);
         ball.element.remove();
+        ball.ghosts.forEach((ghost) => ghost.element.remove());
       }
 
-      function bounceOffWalls(ball) {
+      function confine(ball) {
+        if (wrapEnabled) {
+          const width = playfield.clientWidth;
+          const height = playfield.clientHeight;
+          ball.x = ((ball.x % width) + width) % width;
+          ball.y = ((ball.y % height) + height) % height;
+          return;
+        }
         if (ball.x < 0 || ball.x > maxX) {
           ball.vx = ball.x < 0 ? Math.abs(ball.vx) : -Math.abs(ball.vx);
           ball.x = Math.max(0, Math.min(ball.x, maxX));
@@ -332,9 +367,9 @@
 
         for (const ball of balls) {
           if (mouseRepulsionEnabled && pointer) {
-            const dx = ball.x + diameter / 2 - pointer.x;
-            const dy = ball.y + diameter / 2 - pointer.y;
-            const factor = fieldFactor(dx, dy, repulsion, diameter / 2) * forceScale * seconds;
+            const dx = wrapX(ball.x + diameter / 2 - pointer.x);
+            const dy = wrapY(ball.y + diameter / 2 - pointer.y);
+            const factor = fieldFactor(dx, dy, repulsion, diameter / 2, false, forceRange()) * forceScale * seconds;
             ball.vx += dx * factor;
             ball.vy += dy * factor;
           }
@@ -348,7 +383,7 @@
         for (const ball of balls) {
           ball.x += ball.vx * seconds;
           ball.y += ball.vy * seconds;
-          bounceOffWalls(ball);
+          confine(ball);
         }
 
         for (let i = 0; i < balls.length; i++) {
@@ -360,9 +395,9 @@
       }
 
       function attract(first, second, seconds) {
-        const dx = second.x - first.x;
-        const dy = second.y - first.y;
-        const factor = fieldFactor(dx, dy, attraction, diameter, inverseAttraction) * forceScale * seconds;
+        const dx = wrapX(second.x - first.x);
+        const dy = wrapY(second.y - first.y);
+        const factor = fieldFactor(dx, dy, attraction, diameter, inverseAttraction, forceRange()) * forceScale * seconds;
         first.vx += dx * factor;
         first.vy += dy * factor;
         second.vx -= dx * factor;
@@ -370,8 +405,8 @@
       }
 
       function collide(first, second) {
-        const dx = second.x - first.x;
-        const dy = second.y - first.y;
+        const dx = wrapX(second.x - first.x);
+        const dy = wrapY(second.y - first.y);
         const distance = Math.hypot(dx, dy);
         if (distance >= diameter) return;
 
@@ -391,38 +426,59 @@
           second.vx += closingSpeed * nx;
           second.vy += closingSpeed * ny;
         }
-        bounceOffWalls(first);
-        bounceOffWalls(second);
+        confine(first);
+        confine(second);
       }
 
       function render() {
         for (const ball of balls) {
           ball.element.style.transform = `translate(${ball.x}px, ${ball.y}px)`;
+          const width = playfield.clientWidth;
+          const height = playfield.clientHeight;
+          for (const { element, gx, gy } of ball.ghosts) {
+            const show = wrapEnabled &&
+              (!gx || ball.x + diameter > width) && (!gy || ball.y + diameter > height);
+            element.style.display = show ? '' : 'none';
+            if (show) {
+              element.style.transform =
+                `translate(${ball.x - gx * width}px, ${ball.y - gy * height}px)`;
+            }
+          }
         }
       }
 
-      function potentialFactor(distance, cutoff, inverseForce = false) {
+      function rawPotentialFactor(distance, cutoff, inverseForce) {
         // Integrate the capped force. Inverse-square has zero potential at infinity;
         // the 1/r law is logarithmic, so it is anchored to match at the cutoff.
         if (distance < cutoff) return (2 - distance / cutoff) / cutoff;
         return inverseForce ? (1 - Math.log(distance / cutoff)) / cutoff : 1 / distance;
       }
 
+      // Shifted so that both the potential and its force vanish at range.
+      function potentialFactor(distance, cutoff, inverseForce = false, range = Infinity) {
+        if (range === Infinity) return rawPotentialFactor(distance, cutoff, inverseForce);
+        if (distance >= range) return 0;
+        return rawPotentialFactor(distance, cutoff, inverseForce) -
+          rawPotentialFactor(range, cutoff, inverseForce) +
+          lawForce(range, cutoff, inverseForce) * (distance - range);
+      }
+
       function measureEnergy() {
         let kinetic = 0;
         let potential = 0;
         const radius = diameter / 2;
+        const range = forceRange();
         for (let i = 0; i < balls.length; i++) {
           const ball = balls[i];
           kinetic += (ball.vx ** 2 + ball.vy ** 2) / 2;
           if (mouseRepulsionEnabled && pointer) {
-            const distance = Math.hypot(ball.x + radius - pointer.x, ball.y + radius - pointer.y);
-            potential += repulsion * potentialFactor(distance, radius);
+            const distance = Math.hypot(wrapX(ball.x + radius - pointer.x), wrapY(ball.y + radius - pointer.y));
+            potential += repulsion * potentialFactor(distance, radius, false, range);
           }
           for (let j = i + 1; j < balls.length; j++) {
             const other = balls[j];
-            const distance = Math.hypot(other.x - ball.x, other.y - ball.y);
-            potential -= attraction * potentialFactor(distance, diameter, inverseAttraction);
+            const distance = Math.hypot(wrapX(other.x - ball.x), wrapY(other.y - ball.y));
+            potential -= attraction * potentialFactor(distance, diameter, inverseAttraction, range);
           }
         }
         potential *= forceScale;
@@ -469,6 +525,7 @@
           `Force scale ${forceScale.toFixed(2)}×`,
           `Attraction  ${(forceScale * attraction).toFixed(0)}`,
           `Force law   ∝ ${inverseAttraction ? '1/r' : '1/r²'}`,
+          `Edges       ${wrapEnabled ? 'Wrap (torus)' : 'Bounce'}`,
           `Opacity     ${Math.round(ballOpacity * 100)}%`,
           `Repulsion   ${mouseRepulsionEnabled ? (forceScale * repulsion).toFixed(0) : 'Off'}`,
           `Speed range ${speedRange}`,
@@ -540,6 +597,12 @@
         if (event.key.toLowerCase() === 't' && !event.repeat) {
           inverseAttraction = !inverseAttraction;
           attractionLawStatus.textContent = `Toggle attraction law (now: force ∝ ${inverseAttraction ? '1/r' : '1/r²'})`;
+        }
+        if (event.key.toLowerCase() === 'w' && !event.repeat) {
+          wrapEnabled = !wrapEnabled;
+          wrapStatus.textContent = `Toggle edges (now: ${wrapEnabled ? 'wrap' : 'bounce'})`;
+          if (!wrapEnabled) balls.forEach(confine);
+          render();
         }
         if (event.key === ' ') {
           event.preventDefault();
