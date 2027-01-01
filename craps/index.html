@@ -1,0 +1,266 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#091c1c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Felt Craps"><title>Felt Craps · Strategy trainer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091c1c;color:#fff9ea;font:16px/1.45 system-ui;--gold:#f5ce86;--dim:#aec7c2;--line:#335350}main{max-width:550px;padding:max(12px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));margin:auto}header,nav,.row,.stats,.level,.pair{display:flex;align-items:center;gap:6px;justify-content:space-between}header{padding:3px 3px 14px}h1,h2,h3{font:bold 29px Georgia;margin:0}h2{font-size:23px}h3{font-size:19px}h1 span,b,a,.link{color:var(--gold)}h1{display:flex;align-items:center;gap:7px}small{color:var(--dim);font:bold 11px system-ui;text-transform:uppercase;letter-spacing:1.4px}button,select{cursor:pointer;color:inherit;font:600 16px system-ui;min-height:46px;border:1px solid var(--line);background:#193536;border-radius:13px;touch-action:manipulation}button:active{transform:scale(.975)}:focus-visible{outline:3px solid white}button:disabled{opacity:.55}nav{background:#041515;border-radius:15px;padding:4px;gap:1px}nav button,.level button{flex:1;min-height:40px;padding:3px;background:none;font-size:14px;color:var(--dim)}nav button{border:0}nav .on{background:#254544;color:white}.level,.row{margin:11px 0}.level .on{color:var(--gold);border-color:var(--gold);background:#f5ce8610}.link{background:none;border:0;min-height:40px;font-size:14px;padding:0 3px}select{padding:0 8px;max-width:66%;min-height:40px}
+.felt{background:radial-gradient(ellipse at center,#196950,#0d493c 76%,#103e35);border:1px solid #4b826e;box-shadow:inset 0 0 32px #00181166;border-radius:22px;position:relative;padding:15px 13px;text-align:center;overflow:hidden;isolation:isolate}
+.felt:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='155' height='155'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h155v155H0z'/%3E%3C/svg%3E")}
+.track{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid #dbd8b497;border-radius:10px;overflow:hidden}.track span{font:bold 21px/40px Georgia;color:#fffbebda;border-right:1px solid #dbd8b497}.track span:last-child{border:none}.track .mark{color:#0b352d;background:var(--gold)}.phase{margin:0 0 9px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:650;font-size:14px}.puck{background:#081b1b;border:2px solid #fffce2;border-radius:24px;font:bold 11px/24px system-ui;min-width:42px}.puck.live{background:ivory;color:#0a2522;border-color:#183831}
+.dice{display:flex;gap:12px;justify-content:center;padding:19px 0 14px}.die{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:8px;width:clamp(52px,8svh,74px);aspect-ratio:1;border-radius:18%;background:linear-gradient(135deg,ivory,#f1eadb);box-shadow:0 3px #cbc3a9,1px 6px 9px #001a1b80;transform:rotate(-9deg)}.die+.die{transform:rotate(10deg)}.die i{border-radius:100%;margin:11%;background:#112a29;box-shadow:inset 1px 1px 2px #0007}.die.red i{background:#bf323b}.brand{width:26px;padding:3px;background:var(--gold);box-shadow:none;margin-right:3px}.felt h2{color:#ffe1a8;margin:2px 0 4px}.felt p{margin:5px auto 0;font-weight:600;max-width:400px}.amount{font: bold 32px Georgia;color:#fff5dc;padding:15px 0 8px}.felt small{color:#d9f3df}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.answers button{min-height:57px;padding:7px;overflow-wrap:anywhere}.answers button:last-child:nth-child(odd){grid-column:1/-1}
+.stats{text-align:center;margin:18px 0}.stats div{flex:1;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats strong{display:block;font-size:21px}footer{font-size:12px;color:var(--dim);text-align:center;margin:12px 0}.panel{padding:15px;border:1px solid var(--line);border-radius:17px;background:#122e2c;margin:12px 0}.panel p{margin:8px 0;color:#d8eae5;font-size:15px}.primary{width:100%;min-height:50px;background:var(--gold);color:#132624;border:0;margin-top:6px}.good{color:#91e5ba}.bad{color:#ffb09d}.center{text-align:center}.score{font:48px Georgia;color:var(--gold);margin:12px 0}progress{width:100%;accent-color:var(--gold)}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th,td{border-bottom:1px solid var(--line);padding:7px 2px}summary{cursor:pointer;font-weight:650}.rolls{color:var(--dim);text-align:center;font-size:14px;margin:12px 0}.pair>*{flex:1}.pair button{font-size:14px}.active{border-color:var(--gold);color:var(--gold)}.tableHead{margin:16px 0 8px}.lab p{font-size:14px}.lab b{display:inline-block;min-width:92px}
+@media(max-height:710px){header{padding-bottom:8px}.row,.level,.stats{margin:7px 0}.felt{padding:10px}.die:not(.brand){width:47px;padding:6px}.dice{padding:12px 0}.track span{line-height:33px}.answers button{min-height:50px}.panel{margin:9px 0;padding:12px}.phase{margin-bottom:6px}}
+@media(max-width:355px){header small{font-size:9px}nav button{font-size:13px}.stats small{font-size:10px}.answers button{font-size:15px}}
+</style></head><body><main><header><h1 id="logo"></h1><small>Strategy trainer</small></header><nav id="tabs"></nav><div class="level" id="tiers"></div><section id="app" aria-live="polite"></section><footer>Bar 12 · Field doubles 2 & 12 · 3–4–5× odds<br>Practice only · No real wagers</footer></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),pick=a=>a[Math.floor(Math.random()*a.length)],range=n=>Array.from({length:n},(_,i)=>i)
+const levels=['Basic','Medium','Advanced'],topics=[['Pass Line','Don’t Pass','Shooter & point','Field'],['Come bets','Place bets','Hardways','Taking odds'],['Laying odds','3–4–5× limits','Combined bets','House edge']]
+const points=[4,5,6,8,9,10],all=range(11).map(i=>i+2),money=n=>'$'+n,sign=n=>n<0?'−$'+(-n):n?'+$'+n:'$0'
+function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+const sum=r=>r[0]+r[1],ways=n=>6-Math.abs(7-n),group=n=>ways(n)-3
+function roll(n){if(!n)return [1+pick(range(6)),1+pick(range(6))];let a=pick(range(6).map(v=>v+1).filter(v=>n-v>=1&&n-v<=6));return [a,n-a]}
+function die(n,logo=false){
+ let pips=['','5','19','159','1379','13579','134679'][n]
+ return '<span aria-label="'+n+'" role="img" class="die '+(logo?'brand':n===1?'red':'')+'">'+[...pips].map(k=>'<i style="grid-area:'+Math.ceil(k/3)+' / '+(1+(k-1)%3)+'"></i>').join('')+'</span>'
+}
+$('logo').innerHTML=die(5,true)+'Felt <span>Craps</span>'
+const ratios=[[2,1],[3,2],[6,5]],placeRatios=[[9,5],[7,5],[7,6]]
+function profit(n,stake,lay=false,place=false){let [a,b]=(place?placeRatios:ratios)[group(n)];return lay?stake*b/a:stake*a/b}
+const win='Win',lose='Lose',push='Push',wait='Stay live',set='Set a point'
+function line(p,n,dark=false){
+ if(!p){
+  if(n===12&&dark)return push
+  if(points.includes(n))return set
+  return [7,11].includes(n)!==dark?win:lose
+ }
+ return n===7?(dark?win:lose):n===p?(dark?lose:win):wait
+}
+function phase(p,n){return p?(n===p||n===7?0:p):points.includes(n)?n:0}
+function lineReason(p,n,dark){
+ if(p)return 'The point is '+p+'. '+(dark?'A 7 wins and '+p+' loses.':p+' wins and a 7 loses.')+' Other totals leave the bet live.'
+ return dark?'On the first roll, 2 or 3 wins, 12 pushes and 7 or 11 loses. Other numbers become the point.':'On the first roll, 7 or 11 wins and 2, 3 or 12 loses. Other numbers become the point.'
+}
+function numeric(value,step=5,signed=false){
+ const fmt=signed?sign:money
+ const possible=[...new Set([-3,-2,-1,1,2,3].map(k=>value+k*step).filter(n=>signed||n>=0))]
+ return shuffle([value,...shuffle(possible).slice(0,3)]).map(fmt)
+}
+function make(l,t){
+ let p=pick(points),r=null,n,headline='',prompt='',answer,opts,why,amount=''
+ function dice(k){r=roll(k);n=sum(r)}
+ function cash(v,step=5,net=false){answer=net?sign(v):money(v);opts=numeric(v,step,net)}
+ function target(v){return pick([7,v,v,pick(all.filter(x=>x!==7&&x!==v))])}
+ function lineQuiz(dark,come=false){
+  const point=come?pick([0,pick(points.filter(v=>v!==p))]):p
+  dice(point?target(point):pick(all))
+  headline=(dark?'Don’t ':'')+(come?'Come':dark?'Pass':'Pass Line')+(come?(point?' on '+point:' · new bet'):'')
+  prompt='What happens to this bet?'
+  answer=line(point,n,dark);opts=[win,lose,point?wait:set,...(!point&&dark?[push]:[])]
+  why=(come?(point?'Use the bet’s own point, '+point+', even if the table point differs. ':'A new Come or Don’t Come bet starts its own first roll. '):'')+lineReason(point,n,dark)
+ }
+ if(l===0){
+  p=pick([0,p])
+  if(t<2)lineQuiz(t===1)
+  if(t===2){
+   dice(p?target(p):pick(all));headline='Shooter & point';prompt='What happens next?'
+   opts=['Set the point','Same point','Same shooter · new come-out','Seven-out · pass dice']
+   answer=opts[p?n===7?3:n===p?2:1:points.includes(n)?0:2]
+   why=p?n===7?'Only a 7 with a point on ends the shooter’s turn.':n===p?'The point was made. The same shooter starts another come-out.':'Only '+p+' or 7 ends this round. The point stays on.':points.includes(n)?n+' is now the point. The shooter keeps rolling.':'With the puck off, a 7 never ends the turn. Any non-point total leaves the same shooter on a come-out.'
+  }
+  if(t===3){
+   dice(pick(all));headline='Field · one roll';prompt='How does this Field bet settle?'
+   opts=['Lose','Win 1 to 1','Win 2 to 1'];answer=opts[[2,12].includes(n)?2:[3,4,9,10,11].includes(n)?1:0]
+   why='Here 2 and 12 pay double. A 3, 4, 9, 10 or 11 pays even money. A 5, 6, 7 or 8 loses. The point does not matter.'
+  }
+ }else if(l===1){
+  if(t===0)lineQuiz(pick([false,true]),true)
+  if(t===1){
+   let num=pick(points.filter(x=>x!==p)),[a,b]=placeRatios[group(num)],stake=b*pick([2,3,4,5])
+   headline='Place '+num+' · working'
+   if(pick([true,false])){
+    dice(target(num));prompt='What happens to this Place bet?';opts=[win,lose,wait];answer=n===num?win:n===7?lose:wait
+    why='A working Place '+num+' wins on '+num+', loses on 7 and waits on all other totals.'
+   }else{
+    dice(num);prompt='What is the profit on a '+money(stake)+' Place bet?';cash(profit(num,stake,false,true),2)
+    why='Place '+num+' pays '+a+' to '+b+'. '+money(stake)+' ÷ '+b+' × '+a+' = '+answer+'. Exclude the original stake.'
+   }
+  }
+  if(t===2){
+   const h=pick([4,6,8,10]);headline='Hard '+h+' · working';prompt='What happens to this hardway?'
+   let k=pick([0,1,2,3]);dice(k===2?7:k===3?pick(all.filter(x=>x!==h&&x!==7)):h)
+   if(k===0)r=[h/2,h/2]
+   if(k===1)r=[h/2-1,h/2+1]
+   opts=[win,lose,wait];answer=n===h&&r[0]===r[1]?win:n===7||n===h?lose:wait
+   why='Only '+h/2+' + '+h/2+' wins. A 7 or a non-double '+h+' loses. Other totals leave the bet working.'
+  }
+  if(t===3){
+   let [a,b]=ratios[group(p)],stake=pick([10,20,30]);dice(p);headline='Pass · taking odds'
+   prompt=money(stake)+' in odds. How much profit comes from odds alone?';cash(profit(p,stake),2)
+   why='There are '+ways(p)+' ways to roll '+p+' and six ways to roll 7. Taking odds pays '+a+' to '+b+'. '+money(stake)+' × '+a+' ÷ '+b+' = '+answer+'.'
+  }
+ }else{
+  if(t===0){
+   let [a,b]=ratios[group(p)],stake=pick([12,24,36,48,60]);dice(7);headline='Don’t Pass · laying odds'
+   prompt='You laid '+money(stake)+' in odds. What is the odds profit alone?';cash(profit(p,stake,true),2)
+   why='Reverse the taking-odds ratio. Against '+p+', risk '+a+' to win '+b+'. '+money(stake)+' × '+b+' ÷ '+a+' = '+answer+'.'
+  }
+  if(t===1){
+   let stake=pick([5,10,15,20,25]),mult=ways(p);amount=money(stake)+' Pass Line';headline='3–4–5× table'
+   let max=pick([true,false]);prompt=max?'How much can you add in odds?':'If you take maximum odds, what is the total at risk?'
+   cash(stake*(mult+(max?0:1)),stake)
+   why='Point '+p+' allows '+mult+'×. Maximum odds are '+money(stake*mult)+'. Including the original '+money(stake)+', total exposure is '+money(stake*(mult+1))+'.'
+  }
+  if(t===2){
+   const unit=pick([5,10,15]),odds=unit*ways(p),num=pick([6,8].filter(v=>v!==p)),place=pick([12,18,24])
+   let fresh=pick([true,false])
+   if(fresh){
+    dice(pick([p,7,11,2,3,12,pick(points.filter(v=>v!==p))]));headline='Pass + new Come';amount=money(unit)+' Pass · '+money(unit*2)+' Come'
+    let a=line(p,n),b=line(0,n),v=(status,w)=>status===win?w:status===lose?-w:0
+    cash(v(a,unit)+v(b,2*unit),unit,true)
+    why='Pass on '+p+' · '+a+' ('+sign(v(a,unit))+'). New Come · '+b+' ('+sign(v(b,2*unit))+'). A new Come wins on 7 even when the shooter sevens out.'
+   }else{
+    dice(pick([p,7,num,pick(all.filter(v=>![p,num,7].includes(v)))]));headline=money(unit)+' Pass + '+money(odds)+' odds';amount=money(place)+' Place '+num
+    let a=n===p?unit+profit(p,odds):n===7?-unit-odds:0,b=n===num?place*7/6:n===7?-place:0
+    cash(a+b,5,true)
+    why='Pass with odds · '+sign(a)+'. Working Place '+num+' · '+sign(b)+'. A 7 loses all three stakes. A point hit wins the line plus odds.'
+   }
+   prompt='What is the net profit or loss this roll? Live bets count as $0.'
+  }
+  if(t===3){
+   p=null
+   const edges=[['Don’t Pass',1.36],['Pass Line',1.41],['Place 6 or 8',1.52],['Place 5 or 9',4],['Field',5.56],['Place 4 or 10',6.67],['Any 7',16.67]]
+   let choice=pick([0,1,2])
+   if(choice===0){
+    headline='Compare bets';prompt='Which has the lowest house edge per wager? Count pushes as zero profit.'
+    let picks=shuffle(edges).slice(0,4).sort((a,b)=>a[1]-b[1]);answer=picks[0][0];opts=picks.map(x=>x[0])
+    why=picks.map(([k,v])=>k+' '+v+'%').join(' · ')+'. These figures apply to the listed payouts.'
+   }else if(choice===1){
+    const k=pick(all),w=ways(k);headline='Dice probability';amount='Total '+k;prompt='How many of the 36 equally likely dice combinations give this total?'
+    answer=String(w);opts=[answer,...shuffle(['1','2','3','4','5','6'].filter(x=>x!==answer)).slice(0,3)]
+    why='Count pair order separately. '+range(6).map(i=>i+1).filter(i=>k-i>=1&&k-i<=6).map(i=>i+' + '+(k-i)).join(', ')+'. That’s '+w+' of 36.'
+   }else{
+    let [bet,edge]=pick(edges),risk=pick([100,200,500,1000]);headline=bet+' · '+edge+'% edge';amount=money(risk)+' wagered';prompt='Using the displayed edge, what is the expected loss over this total wagered?'
+    answer='$'+(risk*edge/100).toFixed(2);opts=[1,0.1,2,10].map(m=>'$'+(risk*edge*m/100).toFixed(2))
+    why=money(risk)+' × '+edge+'% = '+answer+'. This is a long-run average. An individual session can differ sharply.'
+   }
+  }
+ }
+ return {l,t,p,r,headline,prompt,answer,opts:shuffle(opts),why,amount}
+}
+const guide=[
+`<h2>Basic · Follow the puck</h2>
+<div class="panel"><h3>Off starts. On races.</h3><p>The shooter rolls two dice. With the puck <b>OFF</b>, the come-out starts a new round. A 4, 5, 6, 8, 9 or 10 becomes the point and turns the puck <b>ON</b>.</p><p>Now it’s a race between that point and 7. Repeat the point and the shooter starts another round. Roll 7 and the dice pass to the next shooter. Other totals leave the point unchanged.</p></div>
+<div class="panel"><h3>Pass and Don’t Pass</h3><p>Remember “7–11 wins, 2–3–12 loses” for Pass on the come-out. Don’t Pass reverses that with one exception. A 12 pushes, returning the stake.</p>
+<table><tr><th>Roll</th><th>Pass</th><th>Don’t Pass</th></tr><tr><td>Off · 7, 11</td><td>Win</td><td>Lose</td></tr><tr><td>Off · 2, 3</td><td>Lose</td><td>Win</td></tr><tr><td>Off · 12</td><td>Lose</td><td>Push</td></tr><tr><td>On · point</td><td>Win</td><td>Lose</td></tr><tr><td>On · 7</td><td>Lose</td><td>Win</td></tr></table><p>Both pay even money. A $10 win means $10 profit plus your $10 back.</p></div>
+<div class="panel"><h3>Field · one roll</h3><p>Here 2 and 12 pay double. A 3, 4, 9, 10 or 11 pays even money. Everything from 5 through 8 loses. Some tables pay triple on one extreme, which changes the edge.</p><b>Try it in Table</b><p>Choose 7 with the puck off, then 6, then 7. Notice how the same 7 changes meaning once the point is on.</p></div>`,
+`<h2>Medium · Follow each bet</h2><div class="panel"><h3>Come has its own clock</h3><p>Start a Come bet while the table point is on. Its first roll follows the Pass come-out rules. Don’t Come follows Don’t Pass, including the push on 12.</p><p>If it travels to a number, that becomes its own point. A Come on 5 waits for 5 or 7, even if the table point is 8. The flat Come bet keeps working across rounds.</p><b>Try it in Table</b><p>Set 6, add a new Come and roll 7. Pass loses, but the new Come wins.</p></div>
+<div class="panel"><h3>Pair the numbers</h3><p>Think of the numbers equally far from 7 together. A working Place bet wins if its number appears before 7. An odds bet backs a line or Come bet after its point is set.</p>${payoutTable()}<p>Ratios are profit to stake. Place 6 and 8 in multiples of $6 and other Place numbers in multiples of $5 for exact payouts. A $12 Place 8 wins $14. A $10 odds bet behind a Pass point of 8 wins $12 in odds alone.</p></div>
+<div class="panel"><h3>Hardways</h3><p>A working hard 8 wins on 4 + 4. Any other 8 or a 7 loses. The same pattern applies to 4, 6 and 10. Hard 4 and 10 pay 7 to 1. Hard 6 and 8 pay 9 to 1.</p></div>`,
+`<h2>Advanced · Price the risk</h2><div class="panel"><h3>3–4–5× odds</h3><p>There are six ways to roll a 7. The number of ways to hit your point also gives the maximum Pass odds multiplier on this table.</p>${payoutTable()}<p>With $10 on Pass, maximum odds are $30, $40 or $50. All three win $60 in odds profit on a point hit. The line adds $10 profit. Your total at risk ranges from $40 to $60.</p><p>Lay odds behind Don’t Pass or Don’t Come. Reverse the taking ratio. Against 6 you lay $30 to win $25 on a 7.</p></div>
+<div class="panel"><h3>Count only settled money</h3><p>For each bet, add profit on a win, subtract the stake on a loss, and count a push or unfinished bet as zero. Never add returned stakes as profit.</p><p>With $10 Pass on 5 and $20 new Come, a 7 gives −$10 + $20 = <b>+$10</b>. A 5 gives +$10 while Come moves to 5.</p></div>
+<div class="panel"><h3>Compare the house edge</h3><p>Approximate expected loss per initial wager, including pushes, for this pay table.</p><table><tr><th>Bet</th><th>Edge</th></tr>${[['True odds only','0%'],['Don’t Pass / Don’t Come','1.36%'],['Pass / Come','1.41%'],['Place 6 or 8','1.52%'],['Place 5 or 9','4.00%'],['Field','5.56%'],['Place 4 or 10','6.67%'],['Any 7 at 4 to 1','16.67%']].map(a=>'<tr><td>'+a.join('</td><td>')+'</td></tr>').join('')}</table><p>Odds themselves are fair. Adding them leaves the expected dollar loss on a fixed line bet unchanged while putting more money at risk. No pattern of past rolls changes the probabilities of fair dice.</p></div>`]
+function payoutTable(){return '<table><tr><th>Point</th><th>Max</th><th>Take</th><th>Lay</th><th>Place</th></tr><tr><td>4 / 10</td><td>3×</td><td>2:1</td><td>1:2</td><td>9:5</td></tr><tr><td>5 / 9</td><td>4×</td><td>3:2</td><td>2:3</td><td>7:5</td></tr><tr><td>6 / 8</td><td>5×</td><td>6:5</td><td>5:6</td><td>7:6</td></tr></table>'}
+function board(p,r,inside,lab=false){
+ let phaseLabel=p?'Point '+p:'Come-out'
+ return '<div class="felt">'+(p===null?'':'<div class="phase"><span class="puck '+(p?'live':'')+'">'+(p?'ON':'OFF')+'</span>'+(lab?'Next roll · ':'Before roll · ')+phaseLabel+'</div><div class="track">'+points.map(k=>'<span class="'+(k===p?'mark':'')+'">'+k+'</span>').join('')+'</div>')+(r?'<div class="dice">'+r.map(k=>die(k)).join('')+'</div><small>'+(lab?'Last roll':'Roll')+' · '+sum(r)+'</small>':'')+inside+'</div>'
+}
+function face(x){return board(x.p,x.r,(x.amount?'<div class="amount" style="'+(x.r?'font-size:19px;padding:3px':'')+'">'+x.amount+'</div>':'')+'<h2>'+x.headline+'</h2><p>'+x.prompt+'</p>')}
+let lab
+function fresh(){return {p:0,shooter:1,come:null,r:null,rolls:[],last:[],message:'Choose a total or roll two dice.'}}
+lab=fresh()
+function addCome(){
+ if(lab.p&&lab.come===null)lab.come=0
+ render()
+}
+function throwDice(k){
+ const prev=lab.p,r=roll(k),v=sum(r),c=lab.come
+ lab.r=r;lab.rolls.push(v);lab.p=phase(prev,v)
+ lab.message=prev?v===prev?'Point made · same shooter':v===7?'Seven-out · new shooter':'Point '+prev+' stays on':lab.p?'Point set to '+v:'Same shooter · come-out again'
+ if(prev&&v===7)lab.shooter++
+ lab.last=[['Pass Line',line(prev,v)],['Don’t Pass',line(prev,v,true)]]
+ if(c!==null){
+  const outcome=line(c,v)
+  lab.last.push([c?'Come on '+c:'New Come',outcome])
+  lab.come=outcome===set?v:outcome===wait?c:null
+ }
+ lab.last=lab.last.map(([a,b])=>[a,b===set?'Moves to '+v:b])
+ render()
+}
+function labPage(){
+ return '<div class="row"><small>Shooter '+lab.shooter+' · '+lab.rolls.length+' rolls</small><button class="link" onclick="lab=fresh();chosen=0;render()">Reset table</button></div>'+board(lab.p,lab.r,'<h3 style="margin-top:9px">'+lab.message+'</h3>',true)+
+ '<div class="panel lab">'+(lab.last.length?'<small>Last roll · compare outcomes</small>'+lab.last.map(([a,b])=>'<p><b>'+a+'</b> '+b+'</p>').join(''):'<p>Compare Pass and Don’t Pass side by side. Each starts fresh on every come-out. Add a Come bet once a point is on.</p>')+'</div>'+
+ '<div class="pair"><select id="nextRoll" aria-label="Next dice total" onchange="chosen=+this.value">'+[0,...all].map(n=>'<option value="'+n+'" '+(chosen===n?'selected':'')+'>'+(n?'Roll '+n:'Random roll')+'</option>').join('')+'</select><button class="primary" style="margin:0" onclick="throwDice(chosen)">Roll dice</button></div>'+
+ '<button style="width:100%;margin-top:10px" '+(!lab.p||lab.come!==null?'disabled':'')+' onclick="addCome()">'+(lab.come===0?'New Come · ready for next roll':lab.come?'Come on '+lab.come:lab.p?'+ Add a Come bet':'Come available after a point')+'</button><div class="rolls">'+(lab.rolls.length?'Latest rolls · '+lab.rolls.slice(-10).join(' · '):'')+'</div><footer>Flat bets only. Chosen totals repeat until changed.<br>Random rolls use two independent dice.</footer>'
+}
+function read(){try{return JSON.parse(localStorage.getItem('feltCraps1'))}catch{return null}}
+const data=read()||{level:0,stats:levels.map(()=>({n:0,c:0,streak:0,best:null,miss:{}}))}
+let level=data.level,tab=0,topicFilter=-1,q=null,choice=null,exam=null,results=[],chosen=0,saved=true
+const state=()=>data.stats[level],active=()=>tab===1&&exam&&results.length<20
+function persist(){data.level=level;try{localStorage.setItem('feltCraps1',JSON.stringify(data))}catch{saved=false}}
+function id(x){return [x.t,x.p,x.headline,x.t===2&&x.l===1?x.r?.join('-'):x.r&&sum(x.r),x.prompt,x.amount,x.l===2&&x.t===3?x.opts.slice().sort().join(','):'' ].join('|')}
+function practice(){
+ const misses=Object.values(state().miss)
+ if(topicFilter===4&&!misses.length)topicFilter=-1
+ let next
+ for(let i=0;i<10;i++){
+  next=topicFilter===4?pick(misses):make(level,topicFilter<0?pick(range(4)):topicFilter)
+  if(!q||id(q)!==id(next))break
+ }
+ q=next;choice=null;render()
+}
+function go(i){
+ if(tab===i)return
+ if(active()&&!confirm('Leave this unfinished test?'))return
+ let was=tab;tab=i;exam=null
+ if(tab===0&&was===1)practice();else render()
+ scrollTo(0,0)
+}
+function selectLevel(i){
+ if(active()||level===i)return
+ level=i;topicFilter=-1;exam=null;persist();practice();scrollTo(0,0)
+}
+function startTest(){
+ results=[];exam=[]
+ for(const t of shuffle(range(20).map(i=>i%4))){
+  let x
+  do{x=make(level,t)}while(exam.some(o=>id(o)===id(x)))
+  exam.push(x)
+ }
+ q=exam[0];choice=null;render();scrollTo(0,0)
+}
+function answerAt(i){
+ if(choice!==null||tab===1&&!active()||tab>1)return
+ const s=state(),v=q.opts[i],ok=v===q.answer
+ if(ok)delete s.miss[id(q)];else s.miss[id(q)]=q
+ if(tab===0){s.n++;s.c+=+ok;s.streak=ok?s.streak+1:0;choice=v}
+ else{
+  results.push({q,v,ok})
+  if(results.length<20)q=exam[results.length]
+  else s.best=Math.max(s.best||0,results.filter(x=>x.ok).length)
+ }
+ persist();render()
+}
+function ask(){
+ const right=choice===q.answer
+ return face(q)+(choice===null?'<div class="answers">'+q.opts.map((v,i)=>'<button onclick="answerAt('+i+')">'+v+'</button>').join('')+'</div>':'<div class="panel"><h3 class="'+(right?'good':'bad')+'">'+(right?'Correct · ':'Answer · ')+q.answer+'</h3><p>'+(right?'':'You chose '+choice+'. ')+q.why+'</p><button class="primary" onclick="practice()">Next question →</button></div>')
+}
+function stats(){
+ const s=state()
+ return '<div class="stats">'+[[s.c+' / '+s.n,'Correct'],[s.n?Math.round(s.c*100/s.n)+'%':'—','Accuracy'],[s.streak,'Streak']].map(([n,k])=>'<div><strong>'+n+'</strong><small>'+k+'</small></div>').join('')+'</div>'
+}
+function testPage(){
+ let s=state()
+ if(!exam)return '<div class="panel center"><small>'+levels[level]+' test</small><div class="score">20 questions</div><h2>Five per topic</h2><p>'+topics[level].join(' · ')+'</p><p>Each tap locks in your answer. See your score and explanations at the end.</p><button class="primary" onclick="startTest()">Start test</button><p>Best score · '+(s.best===null?'No tests yet':s.best+' / 20')+'</p></div>'
+ if(active())return '<div class="row"><small>'+topics[level][q.t]+'</small><b>'+(results.length+1)+' / 20</b></div>'+ask()+'<progress value="'+results.length+'" max="20"></progress>'
+ const misses=results.filter(a=>!a.ok)
+ return '<div class="panel center"><small>'+levels[level]+' score</small><div class="score">'+(20-misses.length)+' / 20</div>'+topics[level].map((t,i)=>'<div class="row">'+t+'<b>'+results.filter(a=>a.ok&&a.q.t===i).length+' / 5</b></div>').join('')+(misses.length?'<button class="primary" onclick="topicFilter=4;go(0)">Practice saved misses</button>':'<h2 class="good">Perfect score</h2>')+'<button class="link" onclick="startTest()">Take another test</button></div>'+misses.map(({q:x,v})=>'<div class="panel"><small>'+topics[level][x.t]+'</small><h3>'+x.headline+'</h3><p>'+(x.p===null?'':x.p?'Point '+x.p:'Come-out')+(x.r?' · Rolled '+x.r.join(' + '):'')+' '+x.amount+'</p>'+x.prompt+'<p>You chose '+v+'. <b>Answer · '+x.answer+'</b></p>'+x.why+'</div>').join('')
+}
+function render(){
+ $('tabs').innerHTML=['Practice','Test','Table','Guide'].map((s,i)=>'<button aria-pressed="'+(i===tab)+'" class="'+(i===tab?'on':'')+'" onclick="go('+i+')">'+s+'</button>').join('')
+ $('tiers').style.display=tab===2?'none':'flex'
+ $('tiers').innerHTML=levels.map((s,i)=>'<button aria-pressed="'+(i===level)+'" class="'+(i===level?'on':'')+'" '+(active()?'disabled':'')+' onclick="selectLevel('+i+')">'+s+'</button>').join('')
+ const count=Object.keys(state().miss).length
+ $('app').innerHTML=(tab===2?labPage():tab===1?testPage():tab===3?guide[level]+'<div class="panel"><details><summary>Table assumptions & sources</summary><p>Standard US bank craps. A 12 pushes on Don’t Pass and Don’t Come. Field pays double on both extremes. Named Place bets and hardways are working. Odds limits apply to Pass. Check posted rules for variations.</p><a href="https://wizardofodds.com/games/craps/" target="_blank" rel="noopener">Wizard of Odds · Craps math</a><br><a href="https://www.riverscasino.com/desplaines/casino/table-games/craps" target="_blank" rel="noopener">Rivers Casino · Table rules</a></details></div><button class="primary" onclick="go(0)">Back to practice</button>':
+ '<div class="row"><select aria-label="Practice topic" onchange="topicFilter=+this.value;practice()">'+['Mixed drills',...topics[level],'My misses ('+count+')'].map((s,i)=>'<option value="'+(i-1)+'" '+(topicFilter===i-1?'selected ':'')+(i===5&&!count?'disabled':'')+'>'+s+'</option>').join('')+'</select><button class="link" onclick="go(3)">Quick rules ↗</button></div>'+ask()+stats())+(saved?'':'<footer>Storage unavailable. Scores last this session only.</footer>')
+}
+q={l:0,t:0,p:6,r:[3,4],headline:'Pass Line',prompt:'What happens to this bet?',opts:shuffle([win,lose,wait]),answer:lose,why:lineReason(6,7,false)}
+if(level||state().n)practice();else render()
+</script></body></html>
