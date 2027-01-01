@@ -1,0 +1,216 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#091c1c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Harvest · Catan Trainer"><title>Harvest · Catan Trainer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091c1c;color:#fff9ea;font:16px/1.45 system-ui;--gold:#f5ce86;--dim:#aec7c2;--line:#335350}main{max-width:550px;padding:max(12px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));margin:auto}header,nav,.row,.stats,.level,.pair{display:flex;align-items:center;gap:6px;justify-content:space-between}header{padding:3px 3px 14px}h1,h2,h3{font:bold 29px Georgia;margin:0}h2{font-size:23px}h3{font-size:19px}h1 span,b,a,.link{color:var(--gold)}h1{display:flex;align-items:center;gap:7px}small{color:var(--dim);font:bold 11px system-ui;text-transform:uppercase;letter-spacing:1.4px}button,select{cursor:pointer;color:inherit;font:600 16px system-ui;min-height:46px;border:1px solid var(--line);background:#193536;border-radius:13px;touch-action:manipulation}button:active{transform:scale(.975)}:focus-visible{outline:3px solid white}button:disabled{opacity:.55}nav{background:#041515;border-radius:15px;padding:4px;gap:1px}nav button,.level button{flex:1;min-height:40px;padding:3px;background:none;font-size:14px;color:var(--dim)}nav button{border:0}nav .on{background:#254544;color:white}.level,.row{margin:11px 0}.level .on{color:var(--gold);border-color:var(--gold);background:#f5ce8610}.link{background:none;border:0;min-height:40px;font-size:14px;padding:0 3px}select{padding:0 8px;max-width:66%;min-height:40px}
+.felt{background:radial-gradient(ellipse at center,#196950,#0d493c 76%,#103e35);border:1px solid #4b826e;box-shadow:inset 0 0 32px #00181166;border-radius:22px;position:relative;padding:15px 13px;text-align:center;overflow:hidden;isolation:isolate}
+.felt:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='155' height='155'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h155v155H0z'/%3E%3C/svg%3E")}
+.felt h2{color:#ffe1a8;margin:2px 0 4px}.felt p{margin:5px auto 0;font-weight:600;max-width:400px}.amount{font: bold 32px Georgia;color:#fff5dc;padding:15px 0 8px}.felt small{color:#d9f3df}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.answers button{min-height:57px;padding:7px;overflow-wrap:anywhere}.answers button:last-child:nth-child(odd){grid-column:1/-1}
+.stats{text-align:center;margin:18px 0}.stats div{flex:1;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats strong{display:block;font-size:21px}footer{font-size:12px;color:var(--dim);text-align:center;margin:12px 0}.panel{padding:15px;border:1px solid var(--line);border-radius:17px;background:#122e2c;margin:12px 0}.panel p{margin:8px 0;color:#d8eae5;font-size:15px}.primary{width:100%;min-height:50px;background:var(--gold);color:#132624;border:0;margin-top:6px}.good{color:#91e5ba}.bad{color:#ffb09d}.center{text-align:center}.score{font:48px Georgia;color:var(--gold);margin:12px 0}progress{width:100%;accent-color:var(--gold)}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th,td{border-bottom:1px solid var(--line);padding:7px 2px}summary{cursor:pointer;font-weight:650}.rolls{color:var(--dim);text-align:center;font-size:14px;margin:12px 0}.pair>*{flex:1}.pair button{font-size:14px}.active{border-color:var(--gold);color:var(--gold)}.tableHead{margin:16px 0 8px}.lab p{font-size:14px}.lab b{display:inline-block;min-width:92px}
+@media(max-height:710px){header{padding-bottom:8px}.row,.level,.stats{margin:7px 0}.felt{padding:10px}.die:not(.brand){width:47px;padding:6px}.dice{padding:12px 0}.track span{line-height:33px}.answers button{min-height:50px}.panel{margin:9px 0;padding:12px}.phase{margin-bottom:6px}}
+@media(max-width:355px){header small{font-size:9px}nav button{font-size:13px}.stats small{font-size:10px}.answers button{font-size:15px}}
+.felt{background:linear-gradient(155deg,#205a49,#113b32);padding:15px}.felt h2{margin-bottom:10px}.felt p{font-size:16px;line-height:1.35}.panel .felt p{color:#fff}
+.details{margin:6px 0 10px;color:#cde7dc;font-size:14px}.options{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}
+.token{border-radius:50%;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;width:55px;height:55px;font:bold 25px Georgia;background:linear-gradient(150deg,#fff4d5,#e9c792);box-shadow:0 3px #ad8352,0 5px 8px #001b18a0;color:#183b35}
+.token i{font:700 11px/10px system-ui;letter-spacing:-.3px}.hot{color:#a32a23}.entry{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;padding:9px 11px;border-radius:10px;background:#07292285;margin:5px auto;font-size:14px}.entry span:last-child{text-align:right}.felt .rows{margin-bottom:12px}
+.stamp{font:bold 23px Georgia;color:var(--gold);margin:15px auto}.labline{display:grid;grid-template-columns:1fr 65px 58px;gap:6px;margin:6px 0;align-items:center}.labline select{width:100%;max-width:none;padding:0 5px;font-size:15px}.labline button{min-height:40px;font-size:13px}.muted{opacity:.64}
+.meter{height:7px;background:#294840;border-radius:6px;overflow:hidden;margin:2px 0 10px}.meter div{height:100%;background:#edc480}.chart{margin-top:10px;font-size:14px}.chart .row{margin:4px 0}.panel summary{padding:4px 0}input[type=range]{width:100%;accent-color:var(--gold);height:26px}h1 svg{width:35px;height:35px}h1{font-size:28px}.mini{color:#c2dcd3;font-size:13px}.labline .on{background:#294e41;color:#bfefdc}.labline .off{color:#ffb29f;border-color:#ad7367}
+@media(max-width:360px){.panel{padding:10px}.labline{grid-template-columns:1fr 57px 50px}.entry{font-size:13px}.token{width:48px;height:48px}.felt{padding:11px}.panel .token{width:42px;height:42px}.options{gap:7px}}
+</style></head><body><main><header><h1 id="logo"></h1><small>Catan trainer</small></header><nav id="tabs"></nav><div class="level" id="tiers"></div><section id="app" aria-live="polite"></section><footer>Unofficial CATAN study aid · Base game · 3–4 players</footer></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),pick=a=>a[Math.floor(Math.random()*a.length)],range=n=>Array.from({length:n},(_,i)=>i)
+function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+$('logo').innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="23" cy="13" r="9" fill="#f5ce86"/><path d="M1 16Q18 17 37 33M1 23Q14 23 27 37M2 31L13 37M39 17L26 22M38 24L34 26" stroke="#8bd3b6" stroke-width="4" fill="none"/></svg>Harvest'
+const levels=['Basic','Medium','Advanced'],topics=[['Dice odds','Building costs','Production','The robber'],['Starting sites','Port trades','Expansion costs','Victory points'],['Roll coverage','Robber targets','Route race','Resource timing']]
+const nums=[2,3,4,5,6,8,9,10,11,12],resources=['Wood','Brick','Wool','Wheat','Ore'],pip=n=>6-Math.abs(n-7),pct=x=>(100*x).toFixed(1)+'%',sum=a=>a.reduce((v,n)=>v+n,0)
+const costs=[[1,1,0,0,0],[1,1,1,1,0],[0,0,0,2,3],[0,0,1,1,1]],names=['Road','Settlement','City','Development card']
+const describe=a=>a.map((n,i)=>n?n+' '+resources[i].toLowerCase():'').filter(Boolean).join(' · ')
+function options(a,values){return shuffle([a,...shuffle([...new Set(values)].filter(x=>x!==a)).slice(0,3)])}
+function numeric(n){return options(String(n),range(7).map(k=>k+n-3).filter(x=>x>=0).map(String))}
+function both(x,y,k){return 1-(1-x/36)**k-(1-y/36)**k+(1-(x+y)/36)**k}
+function site(){let a=shuffle(nums).slice(0,3);return a.includes(6)&&a.includes(8)?site():a}
+function make(l,t,first=false){
+ let title=topics[l][t],info='',rows=[],tokens=[],prompt='',answer,why,opts
+ function num(v){answer=String(v);opts=numeric(v)}
+ function prob(v,alt){answer=pct(v);opts=options(answer,[...alt,.05,.1,.2,.3,.4,.5,.7,.8].filter(n=>n>=0&&n<=1).map(pct))}
+ function choose(items,values,details){
+  if(new Set(values).size<values.length)return false
+  let ix=values.indexOf(Math.max(...values));opts=items.map((_,i)=>'Site '+'ABC'[i]);answer=opts[ix];rows=items.map((x,i)=>[opts[i],x]);why=details.map((x,i)=>'ABC'[i]+' · '+x).join(' / ')+'. ';return true
+ }
+ let n=pick(nums),res=pick(resources),k=pick([2,3,4,5,6,8,10,12]),i=pick(range(4))
+ if(!l&&t===0){
+  let list=first?[4,8,11,5]:shuffle([1,2,3,4,5]).slice(0,4).map(w=>pick(nums.filter(v=>pip(v)===w)))
+  tokens=list;info='Two fair dice · next roll';prompt='Which number is most likely to produce?'
+  answer=String(list.slice().sort((a,b)=>pip(b)-pip(a))[0]);opts=list.map(String)
+  why=list.map(v=>v+' has '+pip(v)+(pip(v)===1?' way':' ways')).join(', ')+'. '+answer+' covers '+pct(pip(+answer)/36)+' of rolls. Each dot is one of 36 outcomes.'
+ }else if(!l&&t===1){
+  const a=costs[i].slice(),j=pick(range(5).filter(x=>a[x]));a[j]--
+  info='Target · '+names[i];rows=[['In hand',describe(a)]];prompt='Which single resource completes the cost?'
+  answer=resources[j];opts=options(answer,resources);why=names[i]+' costs '+describe(costs[i])+'. '+(i===2?'A city upgrades an existing settlement.':'This checks the cards only.')
+ }else if(!l&&t===2){
+  let m=pick(nums.filter(x=>x!==n)),s=pick([0,1,2]),c=pick([0,1]),blocked=pick([false,false,true])
+  if(!s&&!c)s=1
+  tokens=[n];title='Rolled '+n;rows=[[res+' · '+n,s+' settlement'+(s===1?'':'s')+' + '+c+' '+(c===1?'city':'cities')],[res+' · '+m,'1 settlement'],['Robber',blocked?'On the '+n:'Elsewhere']]
+  prompt='How many '+res.toLowerCase()+' cards do you collect?';num(blocked?0:s+2*c)
+  why=(blocked?'The robber blocks all production on this tile.':s+' × 1 + '+c+' × 2 = '+answer+'.')+' The '+m+' tile did not roll.'
+ }else if(!l){
+  let hand=pick(range(13))+4,dev=pick(range(5))
+  title='A 7 is rolled';rows=[['Resources',hand],['Development cards',dev]]
+  prompt='How many resource cards must you discard?';num(hand>7?Math.floor(hand/2):0)
+  why='Count only the '+hand+' resources. '+(hand>7?'Above seven, discard half rounded down.':'At seven or fewer, keep them all.')+' Development cards stay in hand.'
+ }else if(l===1&&t===0){
+  let a=[site(),site(),site()],vals=a.map(x=>sum(x.map(pip)))
+  if(!choose(a.map(x=>x.join(' · ')),vals,vals.map(x=>x+' cards')))return make(l,t)
+  prompt='Which settlement produces the most cards on average?';info='Three alternatives · no blocks or shortages'
+  why+='Add the dots for each site. These are expected cards over 36 rolls. Resource mix may change the strategic choice.'
+ }else if(l===1&&t===1){
+  let port=pick(['None','3:1',res,pick(resources.filter(x=>x!==res))]),rate=port===res?2:port==='3:1'?3:4,held=pick(range(11))+4,target=pick(resources.filter(x=>x!==res))
+  rows=[['Your supply',held+' '+res.toLowerCase()],['Your port',port==='None'||port==='3:1'?port:'2:1 '+port.toLowerCase()]]
+  prompt='How much '+target.toLowerCase()+' can you get from the bank at most?';num(Math.floor(held/rate))
+  why='Best rate here is '+rate+':1. Exchange '+rate*(+answer)+' cards for '+answer+' and keep '+held%rate+'. A specialty port needs its matching export.'
+ }else if(l===1&&t===2){
+  let roads=pick([1,2,3]),have=[pick(range(roads+2)),pick(range(roads+2)),pick([0,1]),pick([0,1]),0]
+  if(!sum(have))have[0]=1
+  let need=[roads+1,roads+1,1,1,0],missing=need.map((x,j)=>x-have[j])
+  rows=[['Open path',roads+' new road'+(roads===1?'':'s')+' + settlement'],['Your hand',describe(have)]]
+  prompt='How many more resource cards do you need, without trading?';num(sum(missing));why='Total cost · '+describe(need)+'. '+(sum(missing)?'Still needed · '+describe(missing)+'.':'You have everything.')+' Assume a legal site and enough pieces.'
+ }else if(l===1){
+  let s=pick([1,2,3,4]),c=pick([0,1,2,3]),a=pick([0,1,2]),vp=pick(range(4)),score=s+2*c+a*2+vp
+  if(s+c<2||score>9)return make(l,t)
+  rows=[['Settlements / cities',s+' / '+c],['Two-point awards',a],['Hidden VP cards',vp]]
+  prompt='How many more points do you need to reach 10?';num(10-score)
+  why=s+' settlements + '+2*c+' city points + '+2*a+' award points + '+vp+' hidden = '+score+'. A city replaces its settlement, so an upgrade adds one point.'
+ }else if(t===0){
+  let a=pick(nums.slice(1,-1)),z=pick(nums.filter(x=>x!==a)),arr=shuffle([a,a,z]),w=pip(a)+pip(z)
+  title=k+' rolls ahead';tokens=arr;info='Three producing tiles · no blocks'
+  prompt='Chance of at least one payout over these rolls?'
+  prob(1-(1-w/36)**k,[w/36,1-(1-sum(arr.map(pip))/36)**k,(1-w/36)**k,1-(1-w/36)**(k+1)])
+  why='Count distinct totals once. '+a+' and '+z+' cover '+w+' of 36 outcomes. 1 − ('+(36-w)+'/36)^'+k+' = '+answer+'. Repeated numbers add volume without adding coverage.'
+ }else if(t===1){
+  let a=range(3).map(()=>[pick(nums),pick([1,2,3,4]),pick([0,0,1])]),values=a.map(([r,o,y])=>pip(r)*(o-y))
+  if(!choose(a.map(([r,o,y])=>r+' · rival '+o+' / you '+y),values,values.map(x=>x+' net')))return make(l,t)
+  info='Number · rival / your cards per hit';prompt='Which block maximizes rival production denied minus your own loss?'
+  why+='Per 36 rolls, multiply dots by (rival output − yours). Ignore theft, other players and resource value. All targets are legal.'
+ }else if(t===2){
+  let current=pick([2,3,4,5,6,7]),leader=pick([0,5,6,7,8,9])
+  if(leader?current>leader:current>=5)return make(l,t)
+  title='Longest Road';rows=[['Your connected length',current],['Current holder',leader?leader+' roads':'Unclaimed']]
+  prompt='How many more roads in a straight extension claim the award?';num((leader?leader+1:5)-current)
+  why=(leader?'A tie leaves the holder in control. Reach '+(leader+1)+'.':'The first qualifying route needs five roads.')+' Assume a clear, uninterrupted path and no competing change.'
+ }else{
+  let m=pick(nums.filter(x=>x!==n)),x=pip(n),y=pip(m),v=both(x,y,k)
+  title='Complete a road';rows=[['Wood','Roll '+n],['Brick','Roll '+m],['Window',k+' rolls']]
+  prompt='Starting empty, what is the chance of collecting both resources?'
+  prob(v,[1-(1-(x+y)/36)**k,(1-(1-x/36)**k)*(1-(1-y/36)**k),both(x,y,k+1),both(x,y,k-1)])
+  why='Subtract no wood and no brick, then add back neither. 1 − ('+(36-x)+'/36)^'+k+' − ('+(36-y)+'/36)^'+k+' + ('+(36-x-y)+'/36)^'+k+' = '+answer+'. Count production only, ignoring trades, losses and blocks.'
+ }
+ return {l,t,title,info,rows,tokens,prompt,answer,opts:shuffle(opts),why}
+}
+function token(n){return '<span class="token '+(pip(n)===5?'hot':'')+'">'+n+'<i>'+'•'.repeat(pip(n))+'</i></span>'}
+function face(x){return '<div class="felt"><h2>'+x.title+'</h2>'+(x.info?'<div class="details">'+x.info+'</div>':'')+(x.tokens.length?'<div class="options">'+x.tokens.map(token).join('')+'</div>':'')+'<div class="rows">'+x.rows.map(([a,b])=>'<div class="entry"><b>'+a+'</b><span>'+b+'</span></div>').join('')+'</div><p>'+x.prompt+'</p></div>'}
+const guide=[
+`<h2>Basic · Read the dots</h2>
+<div class="panel"><h3>Start with 6 and 8</h3><div class="options">${[2,3,4,5,6].map(token).join('')}</div><p>Each dot represents one way to roll the number with two dice. Mirror around 7. A 6 or 8 has five ways, 5 or 9 has four, 4 or 10 has three, 3 or 11 has two, and 2 or 12 has one.</p><p>On any player’s roll, collect one card per adjacent settlement and two per city on each matching unblocked tile. A 7 produces nothing.</p></div>
+<div class="panel"><h3>What can you build?</h3>${names.map((name,i)=>'<p><b>'+name+'</b><br>'+describe(costs[i])+'</p>').join('')}<p>Roads extend your network. Leave at least two edges between settlements, including opponents’ buildings. After setup, a new settlement needs your connecting road. Cities replace your own settlements.</p></div>
+<div class="panel"><h3>Seven is the cutoff</h3><p>If you hold eight or more resources when a 7 rolls, discard half rounded down. The roller moves the robber and takes one random resource from an eligible adjacent opponent if available. The blocked tile cannot produce. Development cards are separate.</p></div>`,
+`<h2>Medium · Plan your next build</h2><div class="panel"><h3>Count output, then check gaps</h3><p>Add dots at each proposed intersection. A 6, 9 and 10 total 12 dots, about 12 cards in 36 rolls on average. Look at both starting settlements together. Repeated numbers concentrate production on fewer rolls.</p><p>Wood and brick help you reach new ground. Wheat and ore support city upgrades. Wheat, ore and wool fund development cards. Check what you can actually build before choosing the highest total.</p></div>
+<div class="panel"><h3>Trade your surplus</h3><p>The bank normally takes four identical cards for one different resource. A generic port lowers this to three, and a matching specialty port lowers it to two. You need a settlement or city on the port. Roads alone do not unlock it.</p><p>When trading with another player, check what your payment enables them to build. A cheap trade can still cost you a contested site.</p></div>
+<div class="panel"><h3>Map a path to ten</h3><p>Budget one wood and one brick per road plus the destination’s cost. Two roads and a settlement need three wood, three brick, one wheat and one wool.</p><p>Count one point per settlement, two per city, two per award and one per victory point card. Reach ten on your own turn to win. Three played knights can earn Largest Army. Taking it from a holder requires more played knights.</p></div>`,
+`<h2>Advanced · Compare tradeoffs</h2><div class="panel"><h3>Volume and consistency</h3><p>Two sources on 5 and 5 produce as many expected cards as 5 and 9. The second plan pays on twice as many possible outcomes. The first pays twice as much per hit.</p><p>For a chance p per roll, the probability of at least one hit in k rolls is 1 − (1 − p)ᵏ. A dry spell never makes a number due.</p></div>
+<div class="panel"><h3>Block with a purpose</h3><p>For each target, multiply dots by the rival’s production minus your own. A rival city on 5 loses eight cards per 36 rolls on average if blocked throughout. A lone settlement on 6 loses five. The drills isolate this comparison. In play, theft, scarce resources and the leader’s next move also matter.</p></div>
+<div class="panel"><h3>Race the route</h3><p>Longest Road needs five connected roads and a strictly longer route to displace a holder. Count one continuous route without reusing a road. Branches do not simply add together. Opposing buildings can break continuity.</p></div>
+<div class="panel"><h3>Get both ingredients</h3><p>For wood and brick on different numbers, the rolls that give neither are the overlap between “no wood” and “no brick.” Add that overlap back after subtracting each miss probability. In Lab, try putting both resources on the same number. One roll can then deliver both.</p></div>`]
+const presets=()=>[[[0,6,1],[1,5,1],[3,9,1]],[[0,5,1],[1,5,1],[3,8,1]]]
+let plans=presets(),horizon=6,edit=0
+function metrics(plan,k){
+ const a=plan.filter(r=>r[2]),chance=tiles=>sum([...new Set(tiles.map(r=>r[1]))].map(pip))/36
+ const miss=tiles=>(1-chance(tiles))**k,wood=a.filter(r=>r[0]===0),brick=a.filter(r=>r[0]===1)
+ const mix=resources.map((r,j)=>sum(a.filter(x=>x[0]===j).map(x=>pip(x[1])*x[2]))*k/36)
+ return {cards:sum(mix),mix,any:1-miss(a),road:Math.max(0,1-miss(wood)-miss(brick)+miss(wood.concat(brick)))}
+}
+function updatePlan(i,j,n){plans[edit][i][j]=+n;refresh()}
+function refresh(){
+ let a=plans.map(x=>metrics(x,horizon))
+ $('rollNum').textContent=horizon+' rolls'
+ $('metrics').innerHTML='<table><tr><th>Production</th><th>Plan A</th><th>Plan B</th></tr>'+['Expected cards','Any payout','Wood + brick',...resources].map((name,j)=>'<tr><td>'+name+'</td>'+a.map(x=>'<td>'+(j===0?x.cards.toFixed(2):j===1?pct(x.any):j===2?pct(x.road):x.mix[j-3].toFixed(2))+'</td>').join('')+'</tr>').join('')+'</table>'
+}
+function planSelect(i,j,items){
+ return '<select aria-label="Source '+(i+1)+' '+['resource','number','output'][j]+'" onchange="updatePlan('+i+','+j+',this.value)">'+items.map((label,n)=>{let v=j===1?label:n;return '<option '+(v===plans[edit][i][j]?'selected':'')+' value="'+v+'">'+label+'</option>'}).join('')+'</select>'
+}
+function labPage(){
+ return '<div class="row"><h2>Compare plans</h2><button class="link" onclick="plans=presets();edit=0;horizon=6;render()">Reset</button></div><div class="pair">'+['A','B'].map((s,i)=>'<button class="'+(edit===i?'active':'')+'" onclick="edit='+i+';render()">Edit '+s+'</button>').join('')+'</div><p class="mini">One row per source. Choose the resource, dice total and cards per hit. Off models a blocked or missing source.</p>'+plans[edit].map((r,i)=>'<div class="labline">'+planSelect(i,0,resources)+planSelect(i,1,nums)+planSelect(i,2,['Off','×1','×2'])+'</div>').join('')+'<div class="pair"><button '+(plans[edit].length===6?'disabled':'')+' onclick="plans[edit].push([2,4,1]);render()">+ Source</button><button '+(plans[edit].length===1?'disabled':'')+' onclick="plans[edit].pop();render()">− Source</button><button onclick="plans[1-edit]=plans[edit].map(r=>r.slice());edit=1-edit;render()">Copy to '+(edit?'A':'B')+'</button></div><div class="panel"><div class="row"><b>Time window</b><b id="rollNum"></b></div><input aria-label="Number of rolls" type="range" min="1" max="36" value="'+horizon+'" oninput="horizon=+this.value;refresh()"><div id="metrics"></div><p>Wood + brick is the chance of producing at least one of each. Resource rows show averages. Every player’s roll counts.</p></div><footer>Fixed sources, no trades, theft, discards or supply limits. Compare hypothetical production without checking map legality.</footer>'
+}
+function read(){try{return JSON.parse(localStorage.getItem('harvestV1'))}catch{return null}}
+const data=read()||{level:0,stats:levels.map(()=>({n:0,c:0,streak:0,best:null,miss:{}}))}
+let level=data.level,tab=0,topicFilter=-1,q=null,choice=null,exam=null,results=[],chosen=0,saved=true
+const state=()=>data.stats[level],active=()=>tab===1&&exam&&results.length<20
+function persist(){data.level=level;try{localStorage.setItem('harvestV1',JSON.stringify(data))}catch{saved=false}}
+function id(x){return JSON.stringify([x.l,x.t,x.title,x.prompt,x.info,x.rows,x.tokens])}
+function practice(){
+ const misses=Object.values(state().miss)
+ if(topicFilter===4&&!misses.length)topicFilter=-1
+ let next
+ for(let i=0;i<10;i++){
+  next=topicFilter===4?pick(misses):make(level,topicFilter<0?pick(range(4)):topicFilter)
+  if(!q||id(q)!==id(next))break
+ }
+ q=next;choice=null;render()
+}
+function go(i){
+ if(tab===i)return
+ if(active()&&!confirm('Leave this unfinished test?'))return
+ let was=tab;tab=i;exam=null
+ if(tab===0&&was===1)practice();else render()
+ scrollTo(0,0)
+}
+function selectLevel(i){
+ if(active()||level===i)return
+ level=i;topicFilter=-1;exam=null;persist();practice();scrollTo(0,0)
+}
+function startTest(){
+ results=[];exam=[]
+ for(const t of shuffle(range(20).map(i=>i%4))){
+  let x
+  do{x=make(level,t)}while(exam.some(o=>id(o)===id(x)))
+  exam.push(x)
+ }
+ q=exam[0];choice=null;render();scrollTo(0,0)
+}
+function answerAt(i){
+ if(choice!==null||tab===1&&!active()||tab>1)return
+ const s=state(),v=q.opts[i],ok=v===q.answer
+ if(ok)delete s.miss[id(q)];else s.miss[id(q)]=q
+ if(tab===0){s.n++;s.c+=+ok;s.streak=ok?s.streak+1:0;choice=v}
+ else{
+  results.push({q,v,ok})
+  if(results.length<20)q=exam[results.length]
+  else s.best=Math.max(s.best||0,results.filter(x=>x.ok).length)
+ }
+ persist();render()
+}
+function ask(){
+ const right=choice===q.answer
+ return face(q)+(choice===null?'<div class="answers">'+q.opts.map((v,i)=>'<button onclick="answerAt('+i+')">'+v+'</button>').join('')+'</div>':'<div class="panel"><h3 class="'+(right?'good':'bad')+'">'+(right?'Correct · ':'Answer · ')+q.answer+'</h3><p>'+(right?'':'You chose '+choice+'. ')+q.why+'</p><button class="primary" onclick="practice()">Next question →</button></div>')
+}
+function stats(){
+ const s=state()
+ return '<div class="stats">'+[[s.c+' / '+s.n,'Correct'],[s.n?Math.round(s.c*100/s.n)+'%':'—','Accuracy'],[s.streak,'Streak']].map(([n,k])=>'<div><strong>'+n+'</strong><small>'+k+'</small></div>').join('')+'</div>'
+}
+function testPage(){
+ let s=state()
+ if(!exam)return '<div class="panel center"><small>'+levels[level]+' test</small><div class="score">20 questions</div><h2>Five per topic</h2><p>'+topics[level].join(' · ')+'</p><p>Each tap locks in your answer. See your score and explanations at the end.</p><button class="primary" onclick="startTest()">Start test</button><p>Best score · '+(s.best===null?'No tests yet':s.best+' / 20')+'</p></div>'
+ if(active())return '<div class="row"><small>'+topics[level][q.t]+'</small><b>'+(results.length+1)+' / 20</b></div>'+ask()+'<progress value="'+results.length+'" max="20"></progress>'
+ const misses=results.filter(a=>!a.ok)
+ return '<div class="panel center"><small>'+levels[level]+' score</small><div class="score">'+(20-misses.length)+' / 20</div>'+topics[level].map((t,i)=>'<div class="row">'+t+'<b>'+results.filter(a=>a.ok&&a.q.t===i).length+' / 5</b></div>').join('')+(misses.length?'<button class="primary" onclick="topicFilter=4;go(0)">Practice saved misses</button>':'<h2 class="good">Perfect score</h2>')+'<button class="link" onclick="startTest()">Take another test</button></div>'+misses.map(({q:x,v})=>'<div class="panel"><small>'+topics[level][x.t]+'</small>'+face(x)+'<p>You chose '+v+'. <b>Answer · '+x.answer+'</b></p>'+x.why+'</div>').join('')
+}
+function render(){
+ $('tabs').innerHTML=['Practice','Test','Lab','Guide'].map((s,i)=>'<button aria-pressed="'+(i===tab)+'" class="'+(i===tab?'on':'')+'" onclick="go('+i+')">'+s+'</button>').join('')
+ $('tiers').style.display=tab===2?'none':'flex'
+ $('tiers').innerHTML=levels.map((s,i)=>'<button aria-pressed="'+(i===level)+'" class="'+(i===level?'on':'')+'" '+(active()?'disabled':'')+' onclick="selectLevel('+i+')">'+s+'</button>').join('')
+ const count=Object.keys(state().miss).length
+ $('app').innerHTML=(tab===2?labPage():tab===1?testPage():tab===3?guide[level]+'<div class="panel"><details><summary>Assumptions & references</summary><p>Base game with fair dice, sufficient supply and no house rules. All scenarios are independent. A drill’s stated objective determines its answer.</p><a href="https://www.catan.com/sites/default/files/2025-03/CN3081%20CATAN%E2%80%93The%20Game%20Rulebook%20secure%20%281%29.pdf" target="_blank" rel="noopener">Official rules ↗</a> · <a href="https://www.catan.com/faq/catan" target="_blank" rel="noopener">CATAN FAQ ↗</a></details></div><button class="primary" onclick="go(0)">Back to practice</button>':
+ '<div class="row"><select aria-label="Practice topic" onchange="topicFilter=+this.value;practice()">'+['Mixed drills',...topics[level],'My misses ('+count+')'].map((s,i)=>'<option value="'+(i-1)+'" '+(topicFilter===i-1?'selected ':'')+(i===5&&!count?'disabled':'')+'>'+s+'</option>').join('')+'</select><button class="link" onclick="go(3)">Quick rules ↗</button></div>'+ask()+stats())+(saved?'':'<footer>Storage unavailable. Scores last this session only.</footer>')
+ if(tab===2)refresh()
+}
+q=make(0,0,true)
+if(level||state().n)practice();else render()
+</script></body></html>
