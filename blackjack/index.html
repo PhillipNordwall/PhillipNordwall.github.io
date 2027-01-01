@@ -4,11 +4,32 @@
 .table{isolation:isolate;position:relative;overflow:hidden;border:1px solid #47796a;border-radius:24px;background:radial-gradient(ellipse at center,#17634e,#0e493c 68%,#0b372f);box-shadow:inset 0 0 32px #00171055;display:grid;justify-items:center;padding:14px 0;gap:8px;--w:clamp(62px,min(23vw,11svh),106px)}
 .table:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.14;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='155' height='155'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h155v155H0z'/%3E%3C/svg%3E")}
 .arc{position:absolute;width:100%;height:24%;top:35%;z-index:-1}.table small{color:#d2eadc}.cards{display:flex;padding:3px 0 5px}.dealer{font-size:.84em;--w:clamp(53px,min(19vw,9svh),85px)}.card{font-size:calc(var(--w)*.24);position:relative;width:var(--w);aspect-ratio: .71;background:#fffdf5;color:#162428;border-radius:9%;box-shadow:0 3px 6px #00151166,0 1px #bbbaa9;transform:rotate(-6deg);font-weight:750;line-height:1;text-align:center}.card+.card{transform:rotate(6deg);margin-left:calc(var(--w)*-.12)}.card i{position:absolute;top:5%;left:5%;font-style:normal;letter-spacing:-.05em}.card i:last-child{inset:auto 5% 5% auto;transform:rotate(180deg)}.card span{font:2.25em Georgia;position:absolute;inset:0;display:grid;place-items:center}.red{color:#c5383b}.back{border:4px solid ivory;background:repeating-linear-gradient(45deg,transparent 0 5px,#efce8d66 5px 6px),repeating-linear-gradient(-45deg,#153e50 0 5px,#efce8d66 5px 6px);outline:1px solid #edce90;outline-offset:-8px}.back span{color:#ffe3a6;font-size:1.5em;text-shadow:0 0 10px black}.mid{color:#f3d296;font:19px Georgia;display:flex;align-items:center;gap:9px}.mid:before,.mid:after{content:'◆';font-size:8px}.moves button{flex:1;padding:0;min-height:67px}.moves i{display:block;font:600 21px system-ui;color:var(--g);margin-bottom:3px}.moves button:disabled{opacity:.43;cursor:default}.primary{background:var(--g);color:#142522;width:100%;border:0;min-height:51px}.stats{margin:18px 0 10px;text-align:center}.stats div{flex:1;border-right:1px solid #274040}.stats div:last-child{border:0}.stats b{display:block;font-size:21px;color:#fff8e7}.foot{text-align:center;font-size:12px;color:var(--m);margin:15px 0}.panel{padding:16px;background:#122e2c;border:1px solid #294844;border-radius:16px;margin:14px 0;line-height:1.45}.panel p{margin:6px 0 12px;color:#d3e4df;font-size:15px}.good{color:#84e5b2}.bad{color:#ffae9e}h1{margin-top:22px}h2{margin:0;font: bold 21px Georgia}summary{cursor:pointer}progress{accent-color:var(--g);width:100%}.center{text-align:center}.big{font:52px Georgia;color:var(--g);margin:16px}button:focus-visible{outline:3px solid white}@media(max-height:730px){.table{gap:5px;padding:10px 0}header{padding-bottom:8px}.row,.stats{margin:7px 0}.moves button{min-height:58px}}
+
+#levels{display:flex;gap:5px;margin:12px 0 6px}
+#levels button{flex:1;font-size:14px;background:none;color:var(--m);min-height:40px}
+#levels button.on{border-color:var(--g);background:#f1ca8314;color:var(--g)}
+#levels button:disabled{opacity:.6}
+.context{font-size:14px;text-align:center;line-height:1.45;margin:9px 0;color:#e3d5ae}
+.table{--w:clamp(54px,min(20vw,9svh),91px);gap:6px}
+.dealer{--w:clamp(48px,min(17vw,7svh),74px)}
+.cards.multi .card{transform:none;margin-left:-6px}
+.multi .card:first-child{margin:0}
+.moves{flex-wrap:wrap}
+.moves button{min-width:20%;font-size:15px}
+.moves button.wide{flex-basis:100%;min-height:43px}
+.moves button.number{font-size:22px}
+.panel table{width:100%;text-align:left;font-size:14px;border-collapse:collapse}
+td,th{padding:7px 3px;border-bottom:1px solid #385351}
+.count{min-height:195px;align-content:center;--w:clamp(38px,13vw,65px)}
+.count .mid{font:18px Georgia}
+select{max-width:70%;font-size:16px}
+@media(max-height:760px){#levels{margin:6px 0}.table{padding:7px 0}.context{margin:5px 0;font-size:13px}.panel{margin:8px 0;padding:12px}}
+.count strong{font-size:clamp(19px,6.7vw,30px);text-align:center}@media(max-height:680px){.table:not(.count) small:last-child{display:none}.table:not(.count){gap:4px}.context{margin:3px 0}.row{margin:5px 0}}@media(max-width:360px){.link{padding:0 2px}.row select{max-width:60%}}
 </style>
-<main><header><strong><em>♠</em> Felt <em>21</em></strong><small>Blackjack trainer</small></header><nav id=nav></nav><section id=app aria-live=polite></section><div class=foot>6 decks · Stand on soft 17 · Double after split · No surrender</div></main>
+<main><header><strong><em>♠</em> Felt <em>21</em></strong><small>Blackjack trainer</small></header><nav id=nav></nav><div id=levels></div><section id=app aria-live=polite></section><div class=foot id=foot>6 decks · Stand on soft 17 · Double after split · No surrender</div></main>
 <script>
 const $=id=>document.getElementById(id), names={H:'Hit',S:'Stand',D:'Double',P:'Split'},types=['All hands','Hard totals','Soft totals','Pairs','My misses'],face=x=>x===11?'A':x, pick=a=>a[Math.floor(Math.random()*a.length)]
-function rule([a,b,d]){
+function basic([a,b,d]){
 const t=a+b, result=(m,r)=>[m,r]
 if(a===b){
 if(a===11||a===8)return result('P','Always split aces and eights.')
@@ -33,33 +54,207 @@ return result(d>=l&&d<=6?'S':'H','Stand on '+(t===12?'12 only against 4–6':'13
 let pool=[]
 for(let a=2;a<=11;a++)for(let b=2;b<=a;b++)if(a+b!==21)for(let d=2;d<=11;d++)pool.push([a,b,d])
 const kind=([a,b])=>a===b?3:a===11?2:1,label=([a,b])=>a===b?'Pair of '+face(a)+'s':(a===11?'Soft ':'Hard ')+(a+b),key=q=>[kind(q),q[0]+q[1],q[2]].join('-')
-let state={n:0,c:0,streak:0,miss:{},best:null},mode=0,focusId=0,q=[10,6,10],feedback='',quiz=null,history=[],cards='',last=''
-try{Object.assign(state,JSON.parse(localStorage.feltV1||'{}'))}catch{}
-function save(){try{localStorage.feltV1=JSON.stringify(state)}catch{}}
 function card(x){let s=pick(['♠','♥','♦','♣']),v=face(x),i='<i>'+v+'<br>'+s+'</i>';return '<div class="card '+('♥♦'.includes(s)?'red':'')+'">'+i+'<span>'+s+'</span>'+i+'</div>'}
-function deal(x){q=x;feedback='';cards='<div class=table><small>Dealer shows '+face(q[2])+'</small><div class="cards dealer">'+card(q[2])+'<div class="card back"><span>♠</span></div></div><svg class=arc viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M-10 4 Q200 125 410 4 M-10 9 Q200 130 410 9" stroke="#e6c383" opacity=".55" fill="none"/></svg><div class=mid>'+label(q)+'</div><div class=cards>'+card(q[0])+card(q[1])+'</div><small>Your hand</small></div>'}
-function randomHand(f){if(f===4)return pick(Object.values(state.miss));let k=f||pick([1,1,2,3]);return pick(pool.filter(x=>kind(x)===k))}
-function next(){if(focusId===4&&!Object.keys(state.miss).length)focusId=0;let x;for(let i=0;i<15;i++){x=randomHand(focusId);if(key(x)!==key(q))break}deal(x);render()}
-function switchTo(m){if(mode===1&&quiz&&history.length<20&&m!==1&&!confirm('Leave this unfinished test?'))return;if(m===mode)return;mode=m;quiz=null;if(m===0)next();else render();scrollTo(0,0)}
-function start(){quiz=[];history=[];while(quiz.length<20){let x=randomHand(0);if(!quiz.some(y=>key(y)===key(x)))quiz.push(x)}deal(quiz[0]);render()}
-function answer(m){if(feedback)return;let [right,r]=rule(q),ok=m===right
-if(ok)delete state.miss[key(q)];else state.miss[key(q)]=q
-if(mode===1){history.push({q,m,ok});if(history.length<20)deal(quiz[history.length]);else state.best=Math.max(state.best||0,history.filter(x=>x.ok).length)}
-else{state.n++;state.c+=+ok;state.streak=ok?state.streak+1:0;feedback='<div class=panel><h2 class='+(ok?'good>Correct · ':'bad>Choose ')+names[right]+'</h2><p>'+r+'</p><button class=primary onclick="next()">Next hand →</button></div>'}
-save();render()}
-const stats=(...rows)=>'<div class=stats>'+rows.map(([a,b])=>'<div><b>'+a+'</b><small>'+b+'</small></div>').join('')+'</div>'
-function moves(){return '<div class=moves>'+Object.keys(names).map((m,i)=>'<button '+(m==='P'&&kind(q)!==3?'disabled':'')+' onclick="answer(\''+m+'\')"><i>'+['＋','−','×2','⑂'][i]+'</i>'+names[m]+'</button>').join('')+'</div>'}
-function test(){if(!quiz)return '<div class="panel center"><div class=big>20 hands</div><h2>Test your recall</h2><p>Mixed hard totals, soft totals and pairs. Each tap locks in your answer. Review the rules and your misses at the end.</p><button class=primary onclick="start()">Start test</button><p>Best score here · '+(state.best===null?'No tests yet':state.best+' / 20')+'</p></div>'
-if(history.length<20)return '<div class=row>Hand '+(history.length+1)+' of 20 <small>Test</small></div>'+cards+'<div class=row>What’s your move?</div>'+moves()+'<progress max=20 value='+history.length+'></progress>'
-let misses=history.filter(x=>!x.ok)
-return '<div class="panel center"><div class=big>'+(20-misses.length)+' / 20</div><h2>'+(misses.length?'Review your misses':'Perfect recall')+'</h2><p>Best here · '+state.best+' / 20</p>'+(misses.length?'<button class=primary onclick="focusId=4;switchTo(0)">Practice saved misses</button>':'')+'<button class=link onclick="start()">Take another test</button></div>'+misses.map(({q,m})=>'<div class=panel><b>'+label(q)+' vs '+face(q[2])+'</b><p>You chose '+names[m]+'. Best move: '+names[rule(q)[0]]+'.</p>'+rule(q)[1]+'</div>').join('')}
-function render(){let count=Object.keys(state.miss).length
-$('nav').innerHTML=['Practice','Test','Guide'].map((t,i)=>'<button class="'+(mode===i?'on':'')+'" onclick="switchTo('+i+')">'+t+'</button>').join('')
-$('app').innerHTML=mode===2?guide:mode===1?test():'<div class=row><select aria-label="Practice category" onchange="focusId=+this.value;next()">'+types.map((t,i)=>'<option value='+i+' '+(focusId===i?'selected ':'')+(i===4&&!count?'disabled':'')+'>'+t+(i===4?' ('+count+')':'')+'</option>').join('')+'</select><button class=link onclick="switchTo(2)">Quick rules ↗</button></div>'+cards+(feedback||'<div class=row><strong style="font-size:21px">Your move</strong><small>Practice</small></div>'+moves())+stats([state.c+' / '+state.n,'Correct'],[state.n?Math.round(100*state.c/state.n)+'%':'—','Accuracy'],[state.streak,'Streak'])}
+const tiers=['Basic','Medium','Advanced']
+const topics=[types.slice(0,4),['Mixed drills','Close calls','After a hit','Flexible aces'],['Mixed drills','Table rules','Late surrender','Hi-Lo counts','Hi-Lo decisions']]
+const lessons=['Original two-card strategy','Spot the exception and recalculate after a hit.','Read the table rules or count before choosing.']
+const base='6 decks · US peek · Stand on soft 17 · Double after split · No surrender'
+const signed=n=>n>0?'+'+n:String(n)
+const range=n=>Array.from({length:n},(_,i)=>i)
+function total(hand){
+ let n=hand.reduce((x,y)=>x+y,0),aces=hand.filter(v=>v===11).length
+ while(n>21&&aces){n-=10;aces--}
+ return {n,soft:aces>0}
+}
+function situation(x){
+ if(Array.isArray(x))return {hand:x.slice(0,2),d:x[2]}
+ return x
+}
+function desc(x){
+ const {hand,d,calc,rc,decks,tc}=situation(x)
+ if(calc)return (calc==='run'?'Running count · '+hand.map(face).join(' '):'True count · '+signed(rc)+' ÷ '+decks)
+ return hand.map(face).join(' + ')+' vs '+face(d)+(tc!=null?' · TC '+signed(tc):'')
+}
+function title(x){
+ const {hand}=situation(x),{n,soft}=total(hand)
+ return hand.length===2&&hand[0]===hand[1]?label(hand):(soft?'Soft ':'Hard ')+n
+}
+function settings(x){
+ if(x.calc)return x.calc==='run'?'Start at zero · Count all six cards':'Running count ÷ decks remaining'
+ if(x.tc!=null)return 'Hi-Lo · Running count '+signed(x.rc)+' · '+x.decks+' decks left'
+ if(x.rules)return (x.hit?'Dealer hits soft 17':'Dealer stands on soft 17')+' · '+(x.nd?'No double after split':'Double after split')+' · '+(x.ls?'Late surrender':'No surrender')
+ return x.hand?.length>2?'After a hit · Hit or stand only':''
+}
+// Total-dependent six-deck play. No surrender in the index drills.
+const indices=[
+ [16,10,0,'S'],[15,10,4,'S'],[12,2,3,'S'],[12,3,2,'S'],[12,4,0,'S'],[12,5,-2,'S'],[12,6,-1,'S'],[13,2,-1,'S'],[13,3,-2,'S'],[16,9,5,'S'],
+ [9,2,1,'D'],[9,7,3,'D'],[10,10,4,'D'],[10,11,4,'D'],[11,11,1,'D'],
+ [20,5,5,'P'],[20,6,4,'P'],[0,11,3,'Y']
+]
+Object.assign(names,{R:'Surrender',Y:'Take insurance',N:'Decline'})
+function solve(x){
+ if(Array.isArray(x))return basic(x)
+ const {hand,d,calc,rc,decks,tc,hit,nd,ls}=x
+ if(calc==='run'){
+  const tags=hand.map(v=>v<7?1:v>9?-1:0),sum=tags.reduce((a,b)=>a+b,0)
+  return [signed(sum),hand.map((v,i)=>face(v)+' ('+signed(tags[i])+')').join(' · ')+' gives '+signed(sum)+'.']
+ }
+ if(calc)return [signed(rc/decks),'Divide the running count by the decks left. '+signed(rc)+' ÷ '+decks+' = '+signed(rc/decks)+'.']
+ const {n,soft}=total(hand),[a,b]=hand
+ if(tc!=null){
+  let [,,limit,above]=indices.find(([t,u])=>t===(x.ins?0:n)&&u===d)
+  let below=x.ins?'N':n===20?'S':'H'
+  return [tc>=limit?above:below,'True count '+signed(rc)+' ÷ '+decks+' = '+signed(tc)+'. '+names[above]+' at '+signed(limit)+' or higher. Below that, '+names[below].toLowerCase()+'.']
+ }
+ if(hand.length>2){
+  const stand=soft?n>=19||n===18&&d<=8:n>=17||n>=13&&d<=6||n===12&&d>=4&&d<=6
+  let why=soft?n===18?'With no double available, stand against 2–8 and hit against 9–A.':n>=19?'Keep soft 19 or more.':'Hit through soft 17 when doubling is unavailable.':n<12?'A hit cannot bust this hand.':n===12?'Stand only against 4–6.':n<=16?'Stand against 2–6 and hit against 7–A.':'Stand on hard 17 or more.'
+  return [stand?'S':'H',title(x)+'. '+(hand.includes(11)?soft?'One ace counts as 11. ':'Every ace counts as 1. ':'')+why]
+ }
+ if(ls&&!soft&&((n===16&&a!==b&&d>=9)||(n===15&&d===10)||(hit&&d===11&&[15,16,17].includes(n))))
+  return ['R',hit&&d===11?'Against an ace when the dealer hits soft 17, surrender hard 15–17, including 8s.':'After the dealer checks, surrender hard 15 against 10 or non-pair 16 against 9, 10 or ace. You give up half the wager.']
+ if(nd&&a===b&&([2,3].includes(a)&&d<=3||a===4&&[5,6].includes(d)||a===6&&d===2))
+  return ['H','Without doubling after a split, split 2s and 3s only against 4–7, 6s against 3–6, and never split 4s.']
+ if(hit&&(n===11&&d===11||soft&&(n===18&&d===2||n===19&&d===6)))
+  return ['D','When the dealer hits soft 17, add three doubles. Hard 11 vs A, soft 18 vs 2, and soft 19 vs 6.']
+ if(a===8&&b===8)return ['P','Split 8s here. The surrender exception requires late surrender, a dealer ace and a dealer who hits soft 17.']
+ return basic([a,b,d])
+}
+function movesFor(x){
+ if(x.calc)return x.options
+ if(x.ins)return ['Y','N']
+ if(x.hand?.length>2)return ['H','S']
+ return x.ls?['H','S','D','P','R']:['H','S','D','P']
+}
+function shuffle(arr){let out=arr.slice();for(let i=out.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+function calcQuestion(){
+ let x=pick([true,false])?{calc:'run',hand:range(6).map(()=>pick([2,3,4,5,6,7,8,9,10,10,10,10,11]))}:{calc:'true',decks:pick([2,3,4,5])}
+ if(x.decks)x.rc=x.decks*pick([-4,-3,-2,-1,1,2,3,4])
+ const a=+solve(x)[0],limit=6
+ const choices=shuffle(range(limit*2+1).map(v=>v-limit).filter(v=>v!==a&&Math.abs(a-v)<=3))
+ x.options=shuffle([a,...choices.slice(0,3)]).map(signed)
+ return x
+}
+function indexQuestion(){
+ const [t,d,i]=pick(indices),tc=i+pick([-2,-1,0,1]),decks=pick([2,3,4])
+ const hand=t===0?[10,7]:t===20?[10,10]:pick(pool.filter(([a,b,u])=>a!==b&&a!==11&&a+b===t&&u===d)).slice(0,2)
+ return {hand,d,tc,rc:tc*decks,decks,ins:t===0}
+}
+const close=pool.filter(([a,b,d])=>a===b?[2,3,4,5,6,7,9].includes(a):a===11?b<=8&&[2,3,4,5,6,7,8,9].includes(d):[9,10,11,12,13,16].includes(a+b)&&[2,3,4,6,7,9,10,11].includes(d))
+const after=[[2,3,4],[3,4,3],[5,2,4],[4,3,5],[2,5,6],[3,4,9],[4,5,8],[2,3,3,4],[2,3,2,9],[3,2,3,6],[3,4,5,6],[4,2,5,4]]
+const aces=[[11,2,3],[11,3,3],[11,2,5],[11,4,3],[11,2,6],[11,3,6],[11,4,8],[11,5,10],[11,2,10],[11,3,8],[11,2,11],[11,4,11,2],[11,5,11,9],[11,2,3,10]]
+const variants=[[6,5,11],[7,4,11],[11,7,2],[11,8,6],[2,2,2],[2,2,3],[3,3,2],[3,3,3],[4,4,5],[4,4,6],[6,6,2],[6,6,3],[11,8,5],[11,7,3],[3,3,4]]
+function make(level,topic){
+ if(level===0)return pick(pool.filter(x=>kind(x)===topic))
+ if(level===1){
+  if(topic===1)return pick(close)
+  return {hand:pick(topic===2?after:aces),d:pick(range(10))+2}
+ }
+ if(topic===3)return calcQuestion()
+ if(topic===4)return indexQuestion()
+ const hit=pick([true,false]),nd=pick([true,false])
+ let [a,b,d]=topic===1?pick(variants):[...pick([[10,5],[9,6],[8,7],[10,6],[9,7],[8,8],[10,7],[9,8]]),pick([9,10,11,11])]
+ return {hand:[a,b],d,hit,nd,rules:true,ls:topic===2}
+}
 const guide=`<h1>Pairs → Soft → Hard</h1><p>Check for a split first. An ace worth 11 makes a hand soft. Everything else is hard.</p>
 <div class=panel><h2>1 · Pairs</h2><p><b>Always split A and 8. Never split 5 or 10.</b> Play 5s as 10 and stand on 20.</p>Split 2s, 3s and 7s against 2–7.<br>Split 4s against 5–6.<br>Split 6s against 2–6.<br>Split 9s against 2–6 and 8–9.<p>Otherwise hit, except stand with 9s.</p></div>
 <div class=panel><h2>2 · Soft totals</h2><p><b>Remember 5, 4, 3. Stop at 6.</b> As the hand gets stronger, start doubling one dealer rank earlier.</p>13–14 → double against 5–6<br>15–16 → double against 4–6<br>17–18 → double against 3–6<p>Otherwise hit through soft 17. With soft 18, stand against 2, 7 or 8 and hit against 9, 10 or ace. Stand on 19+.</p></div>
 <div class=panel><h2>3 · Hard totals</h2><p><b>13–16 stands against 2–6. For 12, narrow it to 4–6.</b> Hit against everything else in that range.</p>8 or less → hit<br>9 → double against 3–6<br>10 → double against 2–9<br>11 → double against 2–10<br>17 or more → stand<p>Hit when the double doesn’t apply.</p></div>
 <div class=panel><details><summary>Moves and table rules</summary><p>Hit takes a card. Stand ends your turn. Double doubles your wager for exactly one more card. Split separates a pair into two hands with an equal second wager.</p><p>First decisions only. Six decks, US peek, dealer stands on soft 17, double any two cards including after splitting, no surrender. Tens represent all ten-value cards. Decline insurance. Drills mix categories for learning. They don’t simulate deal frequencies or winnings.</p><a href="https://wizardofodds.com/games/blackjack/strategy/4-decks/" target="_blank" rel=noopener>Strategy reference ↗</a></details></div><p>Practice scores stay in this browser when storage is available. A correct answer clears that situation from My misses.</p><button class=primary onclick="switchTo(0)">Practice a hand</button>`
-deal(q);render()
+const guides=[guide,
+`<h1>Medium · Read the hand</h1><div class=panel><h2>1 · Close calls</h2><p>Look for the dealer card that changes your answer. Hard 12 hits against 3 but stands against 4. Soft 18 stands against 8 but hits against 9. Split 9s against 8, yet stand against 7 because 18 already beats 17.</p><p>These are the original six-deck rules. Review the basic rules below.</p><details><summary>Basic strategy recap</summary>${guide.split('<button')[0]}</details></div>
+<div class=panel><h2>2 · After a hit</h2><p>Only hit or stand remain. With 3 + 4 + 3 against 6, hit instead of doubling. For soft 18 against 3–6, the fallback is stand. For soft 17 or lower, hit.</p><p>The goal is the best decision now, regardless of how the earlier cards were played.</p></div>
+<div class=panel><h2>3 · Flexible aces</h2><p>Start every ace at 1. Add 10 once if that keeps you at or below 21. If you can add it, the hand is soft.</p><p>A + 4 + 3 gives soft 18. A + 4 + 8 gives hard 13. A + 2 + A gives soft 14.</p><b>Practice tip</b><p>Say the total and “hard” or “soft” before tapping. The trainer reveals the total after you answer.</p></div>`,
+`<h1>Advanced · Read the rules</h1>
+<div class=panel><h2>1 · Table rules</h2><p>All hands use six decks, US peek and doubling on any initial two cards. Each rule prompt names the exceptions. Start with the Basic chart.</p><b>Dealer hits soft 17 (H17)</b><p>Add doubles on hard 11 against ace, soft 18 against 2, and soft 19 against 6. When the dealer stands (S17), hit the 11 and stand on both soft hands.</p><b>No double after split</b><p>Split 2s and 3s against 4–7 and 6s against 3–6. Never split 4s. The restriction only applies after a split.</p></div>
+<div class=panel><h2>2 · Late surrender</h2><p>After the dealer checks for blackjack you can give up half the wager. Check this option before splitting. We use total-dependent strategy.</p><b>Both tables</b><p>Surrender hard 15 against 10 and non-pair hard 16 against 9, 10 or ace.</p><b>H17 only</b><p>Against an ace, also surrender hard 15, hard 17 and paired 8s. Otherwise split 8s.</p><a href="https://wizardofodds.com/games/blackjack/strategy/4-decks/" target="_blank" rel=noopener>Rule reference ↗</a></div>
+<div class=panel><h2>3 · Hi-Lo counts</h2><p>For a running count, start each exercise at zero and tally every visible card.</p><b>2–6 add 1 · 7–9 add 0 · 10–A subtract 1</b><p>All face cards count as 10 here. Divide the running count by the decks remaining to get the true count. For example, −6 with three decks left gives −2. All exercises divide evenly.</p></div>
+<div class=panel><h2>4 · Hi-Lo decisions</h2><p>Use the supplied running count. It already includes the visible cards. Calculate the true count and compare it with the threshold below. The table uses S17 with doubling after splits and no surrender.</p><p>At or above the threshold, take the listed action. Below it, hit on hard totals, stand on tens, and decline insurance. Insurance questions ask only about insurance.</p><table><thead><tr><th>Hand</th><th>Dealer</th><th>Action</th><th>Count ≥</th></tr></thead><tbody>${indices.map(([t,d,i,m])=>'<tr><td>'+(t===20?'10 + 10':t||'Insurance')+'</td><td>'+face(d)+'</td><td>'+(t?names[m]:'Take')+'</td><td>'+signed(i)+'</td></tr>').join('')}</tbody></table><p>These are the Illustrious 18 index plays. Thresholds depend on the counting system and rules. They don’t guarantee a win.</p><a href="https://wizardofodds.com/games/blackjack/card-counting/high-low/" target="_blank" rel=noopener>Hi-Lo reference ↗</a></div>`]
+function read(k,fallback){try{return JSON.parse(localStorage.getItem(k))??fallback}catch{return fallback}}
+const stores=['feltV1','feltMedium1','feltAdvanced1']
+const records=stores.map(k=>read(k,{n:0,c:0,streak:0,best:null,miss:{}}))
+let level=+read('feltTier',0),mode=0,focusId=0,q,feedback='',quiz=null,results=[],cards='',storageOK=true
+if(![0,1,2].includes(level))level=0
+const state=()=>records[level]
+function save(){try{localStorage.setItem(stores[level],JSON.stringify(state()));localStorage.setItem('feltTier',JSON.stringify(level))}catch{storageOK=false}}
+function id(x){return Array.isArray(x)?key(x):JSON.stringify([desc(x),settings(x),x.ins])}
+function randomHand(f){
+ if(f===9)return pick(Object.values(state().miss))
+ return make(level,f||pick(level===2?[1,2,3,4]:level?[1,2,3]:[1,1,2,3]))
+}
+function deal(x){
+ q=x;feedback=''
+ let {hand,d}=situation(x)
+ let stack='<div class="cards '+(hand?.length>2?'multi':'')+'" aria-label="'+(hand||[]).map(face).join(', ')+'">'+(hand||[]).map(card).join('')+'</div>'
+ if(x.calc){
+ cards='<div class="table count"><small>Hi-Lo</small>'+(x.hand?stack:'<strong>'+signed(x.rc)+' with '+x.decks+' decks left</strong>')+'<div class=mid>'+(x.hand?'Running':'True')+' count?</div></div>'
+ return
+ }
+ cards='<div class=table><small>Dealer shows '+face(d)+'</small><div class="cards dealer">'+card(d)+'<div class="card back"><span>♠</span></div></div><svg class=arc viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M-10 4 Q200 125 410 4 M-10 9 Q200 130 410 9" stroke="#e6c383" opacity=".55" fill="none"/></svg><div class=mid>'+(x.ins?'Insurance?':level?'Your hand':title(x))+'</div>'+stack+'<small>'+(level?'Choose your play':'Your hand')+'</small></div>'
+}
+function next(){
+ if(focusId===9&&!Object.keys(state().miss).length)focusId=0
+ let x;for(let i=0;i<15;i++){x=randomHand(focusId);if(!q||id(x)!==id(q))break}
+ deal(x);render()
+}
+function active(){return mode===1&&quiz&&results.length<20}
+function switchTo(m){
+ if(mode===m)return
+ if(active()&&!confirm('Leave this unfinished test?'))return
+ const from=mode;mode=m;quiz=null
+ if(m===0&&from!==2)next();else render()
+ scrollTo(0,0)
+}
+function tier(n){
+ if(active()||level===n)return
+ level=n;focusId=0;quiz=null;results=[];save();next();scrollTo(0,0)
+}
+function start(){
+ quiz=[];results=[]
+ const counts=level===2?[5,5,5,5]:level?[8,6,6]:[10,5,5]
+ for(let f of shuffle(counts.flatMap((n,i)=>Array(n).fill(i+1)))){
+  let x;do{x=randomHand(f)}while(quiz.some(y=>id(y)===id(x)))
+  quiz.push(x)
+ }
+ deal(quiz[0]);render();scrollTo(0,0)
+}
+const display=m=>names[m]||m
+function answer(m){
+ if(feedback||mode===2||mode===1&&!active())return
+ let [right,r]=solve(q),ok=m===right,s=state()
+ if(ok)delete s.miss[id(q)];else s.miss[id(q)]=q
+ if(mode===1){
+  results.push({q,m,ok})
+  if(results.length<20)deal(quiz[results.length])
+  else s.best=Math.max(s.best||0,results.filter(x=>x.ok).length)
+ }else{
+  s.n++;s.c+=+ok;s.streak=ok?s.streak+1:0
+  feedback='<div class=panel><h2 class='+(ok?'good>Correct · ':'bad>Answer · ')+display(right)+'</h2><p>'+(!ok?'You chose '+display(m)+'. ':'')+(level&&!q.calc&&!q.ins?title(q)+' vs '+face(situation(q).d)+' · ':'')+r+'</p><button class=primary onclick="next()">Next hand →</button></div>'
+ }
+ save();render()
+}
+const stats=(...rows)=>'<div class=stats>'+rows.map(([a,b])=>'<div><b>'+a+'</b><small>'+b+'</small></div>').join('')+'</div>'
+function moves(){
+ const list=movesFor(q),{hand}=situation(q)
+ return '<div class=moves>'+list.map((m,i)=>'<button class="'+(q.calc?'number':m==='R'?'wide':'')+'" '+(m==='P'&&hand[0]!==hand[1]?'disabled':'')+' onclick="answer(\''+m+'\')">'+(!q.ins&&!q.calc&&m!=='R'?'<i>'+['＋','−','×2','⑂'][i]+'</i>':'')+display(m)+'</button>').join('')+'</div>'
+}
+function table(){
+ const note=settings(q)
+ return (note?'<div class=context>'+note+'</div>':'')+cards
+}
+function test(){
+ const s=state()
+ if(!quiz)return '<div class="panel center"><small>'+tiers[level]+' test</small><div class=big>20 questions</div><h2>Test your recall</h2><p>'+lessons[level]+'</p><p>'+topics[level].slice(1).join(' · ')+'</p><p>Each tap locks in your answer. Review your misses at the end.</p><button class=primary onclick="start()">Start test</button><p>Best here · '+(s.best===null?'No tests yet':s.best+' / 20')+'</p></div>'
+ if(active())return '<div class=row>Question '+(results.length+1)+' of 20 <small>'+tiers[level]+' test</small></div>'+table()+'<div style="height:12px"></div>'+moves()+'<progress max=20 value='+results.length+'></progress>'
+ let misses=results.filter(x=>!x.ok)
+ return '<div class="panel center"><div class=big>'+(20-misses.length)+' / 20</div><h2>'+(misses.length?'Review your misses':'Perfect recall')+'</h2><p>Best here · '+s.best+' / 20</p>'+(misses.length?'<button class=primary onclick="focusId=9;switchTo(0)">Practice saved misses</button>':'')+'<button class=link onclick="start()">Take another test</button></div>'+misses.map(({q,m})=>'<div class=panel><b>'+desc(q)+'</b><p>'+settings(q)+'</p>You chose '+display(m)+'. Best answer · '+display(solve(q)[0])+'<p>'+solve(q)[1]+'</p></div>').join('')
+}
+function render(){
+ const s=state(),count=Object.keys(s.miss).length
+ $('levels').innerHTML=tiers.map((t,i)=>'<button aria-pressed="'+(level===i)+'" class="'+(level===i?'on':'')+'" '+(active()?'disabled':'')+' onclick="tier('+i+')">'+t+'</button>').join('')
+ $('nav').innerHTML=['Practice','Test','Guide'].map((t,i)=>'<button class="'+(mode===i?'on':'')+'" onclick="switchTo('+i+')">'+t+'</button>').join('')
+ $('foot').textContent=(level===2?(q?.rules&&mode!==2&&(mode===0||active())?'6 decks · US peek · See rules above':'6 decks · US peek · Hi-Lo uses S17, double after split, no surrender'):base)+(storageOK?'':' · Scores are temporary')
+ $('app').innerHTML=mode===2?guides[level]+(level?'<button class=primary onclick="switchTo(0)">Back to practice</button>':''):mode===1?test():'<div class=row><select aria-label="Practice category" onchange="focusId=+this.value;next()">'+topics[level].map((t,i)=>'<option value='+i+' '+(focusId===i?'selected':'')+'>'+t+'</option>').join('')+'<option value=9 '+(focusId===9?'selected ':'')+(!count?'disabled':'')+'>My misses ('+count+')</option></select><button class=link onclick="switchTo(2)">Quick rules ↗</button></div>'+table()+(feedback||'<div class=row><strong style="font-size:21px">'+(q.calc?'Your answer':q.ins?'Take insurance?':'Your move')+'</strong><small>'+tiers[level]+'</small></div>'+moves())+stats([s.c+' / '+s.n,'Correct'],[s.n?Math.round(100*s.c/s.n)+'%':'—','Accuracy'],[s.streak,'Streak'])
+}
+if(level===0&&!state().n){deal([10,6,10]);render()}else next()
 </script></html>
