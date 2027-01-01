@@ -1,0 +1,273 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#091c1c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Felt Poker"><title>Felt Poker · Texas Hold’em</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091c1c;color:#fff9ea;font:16px/1.45 system-ui;--gold:#f5ce86;--dim:#aec7c2;--line:#335350}main{max-width:550px;padding:max(12px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom));margin:auto}header,nav,.row,.stats,.level,.pair{display:flex;align-items:center;gap:6px;justify-content:space-between}header{padding:3px 3px 14px}h1,h2,h3{font:bold 29px Georgia;margin:0}h2{font-size:23px}h3{font-size:19px}h1 span,b,a,.link{color:var(--gold)}h1{display:flex;align-items:center;gap:7px}small{color:var(--dim);font:bold 11px system-ui;text-transform:uppercase;letter-spacing:1.4px}button,select{cursor:pointer;color:inherit;font:600 16px system-ui;min-height:46px;border:1px solid var(--line);background:#193536;border-radius:13px;touch-action:manipulation}button:active{transform:scale(.975)}:focus-visible{outline:3px solid white}button:disabled{opacity:.55}nav{background:#041515;border-radius:15px;padding:4px;gap:1px}nav button,.level button{flex:1;min-height:40px;padding:3px;background:none;font-size:14px;color:var(--dim)}nav button{border:0}nav .on{background:#254544;color:white}.level,.row{margin:11px 0}.level .on{color:var(--gold);border-color:var(--gold);background:#f5ce8610}.link{background:none;border:0;min-height:40px;font-size:14px;padding:0 3px}select{padding:0 8px;max-width:66%;min-height:40px}
+.felt{background:radial-gradient(ellipse at center,#196950,#0d493c 76%,#103e35);border:1px solid #4b826e;box-shadow:inset 0 0 32px #00181166;border-radius:22px;position:relative;padding:15px 13px;text-align:center;overflow:hidden;isolation:isolate}
+.felt:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='155' height='155'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h155v155H0z'/%3E%3C/svg%3E")}
+.felt h2{color:#ffe1a8;margin:2px 0 4px}.felt p{margin:5px auto 0;font-weight:600;max-width:400px}.amount{font: bold 32px Georgia;color:#fff5dc;padding:15px 0 8px}.felt small{color:#d9f3df}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.answers button{min-height:57px;padding:7px;overflow-wrap:anywhere}.answers button:last-child:nth-child(odd){grid-column:1/-1}
+.stats{text-align:center;margin:18px 0}.stats div{flex:1;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats strong{display:block;font-size:21px}footer{font-size:12px;color:var(--dim);text-align:center;margin:12px 0}.panel{padding:15px;border:1px solid var(--line);border-radius:17px;background:#122e2c;margin:12px 0}.panel p{margin:8px 0;color:#d8eae5;font-size:15px}.primary{width:100%;min-height:50px;background:var(--gold);color:#132624;border:0;margin-top:6px}.good{color:#91e5ba}.bad{color:#ffb09d}.center{text-align:center}.score{font:48px Georgia;color:var(--gold);margin:12px 0}progress{width:100%;accent-color:var(--gold)}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th,td{border-bottom:1px solid var(--line);padding:7px 2px}summary{cursor:pointer;font-weight:650}.pair>*{flex:1}.pair button{font-size:14px}.active{border-color:var(--gold);color:var(--gold)}.tableHead{margin:16px 0 8px}
+@media(max-height:710px){header{padding-bottom:8px}.row,.level,.stats{margin:7px 0}.felt{padding:10px}.answers button{min-height:50px}.panel{margin:9px 0;padding:12px}}
+@media(max-width:355px){header small{font-size:9px}nav button{font-size:13px}.stats small{font-size:10px}.answers button{font-size:15px}}
+.cards{display:flex;justify-content:center;gap:5px;margin:6px 0 11px}
+.card{font:bold clamp(19px,5.5vw,25px)/1.1 Georgia;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#fffcf2;color:#132829;border-radius:8px;box-shadow:0 2px #c7bfac,0 4px 7px #0019;width:clamp(39px,12vw,59px);aspect-ratio:.74;padding:0;border:none}
+.card span{font-size:1.23em}.red{color:#bf3144}.slot{background:#092e2944;box-shadow:none;border:1px dashed #87b9a4;color:#d0ebdd}
+.felt .twins{display:flex;justify-content:space-evenly;gap:4px}.twins .cards{margin-bottom:7px}
+.felt h2{font-size:21px;margin:6px 0}.line{color:#ffe6b7;padding:5px;font-weight:600}.value{font:bold 26px Georgia;margin:14px 0 10px}.felt{padding:12px}.panel .felt{padding:9px}.panel .felt p{color:white}.panel .card{max-width:15%}.panel .twins .card{max-width:none}.panel .cards{gap:3px}
+button.card:hover{outline:2px solid var(--gold)}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.grid button{min-width:0;min-height:39px;padding:0}.grid button.red{color:#ffabaf}.grid button:disabled{opacity:.26}
+dialog{width:min(96vw,490px);background:#102d2a;border:1px solid var(--line);border-radius:18px;padding:13px;color:white}dialog::backdrop{background:#001516cc}
+@media(max-height:730px){.felt{padding:8px}.card{width:39px;font-size:19px}.cards{margin:4px 0 7px}.felt p{font-size:15px}.answers{margin:9px 0}}
+</style></head><body><main><header><h1 id="logo"></h1><small>Texas Hold’em</small></header><nav id="tabs"></nav><div class="level" id="tiers"></div><section id="app" aria-live="polite"></section><footer>No-limit Texas Hold’em · Cash game · No rake<br>Practice only · No real wagers</footer></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),pick=a=>a[Math.floor(Math.random()*a.length)],range=n=>Array.from({length:n},(_,i)=>i)
+function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+const levels=['Basic','Medium','Advanced'],topics=[['Hand strength','Showdowns','Position','Starting hands'],['Opening range','Draws','Pot odds','Call or fold'],['Blockers','Bluff threshold','Call EV','Bluff catching']]
+$('logo').innerHTML='<span>♠</span> Felt <span>Poker</span>'
+const ranks='23456789TJQKA',suits='♠♥♦♣',deck=[...ranks].flatMap(r=>[...suits].map(s=>r+s)),rank=c=>ranks.indexOf(c[0])+2
+const types=['High card','One pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush']
+const pct=v=>+(100*v).toFixed(1)+'%',cash=n=>(n<0?'−':'')+'$'+Math.abs(n).toFixed(2)
+function compare(a,b){for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0}
+function straight(rs){
+ const seen=new Set(rs)
+ if(seen.has(14))seen.add(1)
+ for(let i=14;i>=5;i--)if(seen.has(i)&&seen.has(i-1)&&seen.has(i-2)&&seen.has(i-3)&&seen.has(i-4))return i
+ return 0
+}
+function score(cards){
+ const r=cards.map(rank).sort((a,b)=>b-a),f=cards.every(c=>c[1]===cards[0][1]),s=straight(r)
+ if(f&&s)return [8,s]
+ const counts={};for(let v of r)counts[v]=(counts[v]||0)+1
+ let a=[...new Set(r)].sort((x,y)=>counts[y]-counts[x]||y-x)
+ let k=counts[a[0]],m=counts[a[1]]
+ return [k===4?7:k===3&&m===2?6:f?5:s?4:k===3?3:k===2?m===2?2:1:0,...(s?[s]:a)]
+}
+function best(c){
+ let high=null,five
+ for(let a=0;a<c.length-4;a++)for(let b=a+1;b<c.length-3;b++)for(let d=b+1;d<c.length-2;d++)for(let e=d+1;e<c.length-1;e++)for(let f=e+1;f<c.length;f++){
+ let z=[c[a],c[b],c[d],c[e],c[f]],s=score(z)
+ if(!high||compare(s,high)>0){high=s;five=z}
+ }
+ return {score:high,type:types[high[0]],text:five.sort((a,b)=>rank(b)-rank(a)).join(' ').replaceAll('T','10')}
+}
+const seats=['UTG','HJ','CO','BTN','SB','BB'],order=['SB','BB','UTG','HJ','CO','BTN']
+const opening=[
+ '77+ AJs+ KQs AQo+',
+ '55+ ATs+ KJs+ QJs AJo+ KQo',
+ '22+ A7s+ K9s+ QTs+ JTs T9s ATo+ KJo+ QJo',
+ '22+ A2s+ K6s+ Q8s+ J8s+ T8s+ 98s 87s 76s 65s A7o+ KTo+ QTo+ JTo'
+]
+function notation(h){let [a,b]=h.slice().sort((x,y)=>rank(y)-rank(x));return a[0]+b[0]+(rank(a)===rank(b)?'':a[1]===b[1]?'s':'o')}
+function opens(hand,pos){return opening[pos].split(' ').some(k=>k===hand||k.endsWith('+')&&(hand.length===2?k.length===3&&ranks.indexOf(hand[0])>=ranks.indexOf(k[0]):hand[0]===k[0]&&hand[2]===k[2]&&ranks.indexOf(hand[1])>=ranks.indexOf(k[1])))}
+function numbers(a,pool){return shuffle([a,...shuffle([...new Set(pool)].filter(x=>x!==a)).slice(0,3)])}
+const percentages=['10%','12.5%','16.7%','20%','25%','28.6%','30%','33.3%','37.5%','40%','42.9%','50%','60%','66.7%']
+function make(l,t,first=false){
+ let h=[],b=[],v=[],headline=topics[l][t],prompt='',note='',answer,opts,why
+ let pack=shuffle(deck),pot=pick([20,40,60,80,100,120,160]),bet=pot*pick([.25,.5,.75,1,1.5,2]),price=bet/(pot+2*bet)
+ if(l===0&&t<=1){
+  let a,z,forceTie=t===1&&Math.random()<.15
+  do{
+   pack=shuffle(deck);h=pack.slice(0,2);b=pack.slice(2,7);v=t?pack.slice(7,9):[]
+   if(first){h=['A♠','K♦'];b=['K♣','7♥','A♦','3♠','7♣']}
+   a=best(h.concat(b));if(t)z=best(v.concat(b))
+  }while(forceTie&&compare(a.score,z.score)!==0)
+  if(t===0){
+   prompt='What is your best five-card hand?';answer=a.type;opts=numbers(answer,types)
+   why=answer+' · '+a.text+'. '+(a.score[0]===2?'Only the highest two pairs and one kicker play.':'Choose the strongest five from all seven cards.')
+  }else{
+   const diff=compare(a.score,z.score)
+   prompt='Who wins at showdown?';opts=['You','Opponent','Split pot'];answer=opts[diff>0?0:diff<0?1:2]
+   why='You · '+a.type+' ('+a.text+'). Opponent · '+z.type+' ('+z.text+'). '+(diff?'Compare rank groups first, then kickers in order.':'All five ranks match. Suits never break a tie.')
+  }
+ }else if(l===0&&t===2){
+  let pre=Math.random()<.5,early=Math.random()<.5
+  let list=pre?seats:order;opts=shuffle(list).slice(0,4)
+  headline=pre?'Preflop':'After the flop';note='Six seats · all still in'
+  prompt='Which listed seat acts '+(early?'earliest':'latest')+' on the first pass?'
+  answer=list.filter(s=>opts.includes(s)).at(early?0:-1);why='Starting order · '+list.join(' → ')+'. '+(pre?'The big blind closes the first pass.':'Action starts left of the button. The button acts last.')
+ }else if(l===0||l===1&&t===0){
+  let pos=pick(range(4)),wanted=Math.random()<.5
+  do{h=shuffle(deck).slice(0,2)}while(l===1&&opens(notation(h),pos)!==wanted)
+  let k=notation(h)
+  if(l===0){
+   prompt='How do you write this starting hand?'
+   answer=k;opts=numbers(k,[k.slice(0,2)+'o',k.slice(0,2)+'s',k[0]+k[0],k[1]+k[1],'AKs','AQo','KJs'].filter(s=>s.length===2||s[0]!==s[1]))
+   why=k.length===2?'A pocket pair uses just the two ranks.':'Higher rank first. '+(k[2]==='s'?'Matching suits use s.':'Different suits use o.')+' T means ten.'
+  }else{
+   headline=seats[pos]+(pos?' · folded to you':' · first to act');note='6-max · 100 BB · practice chart'
+   prompt='What does the training range prescribe?';opts=['Open-raise','Fold'];answer=opts[wanted?0:1]
+   why=k+(wanted?' is inside ':' is outside ')+seats[pos]+' in our simplified chart. '+opening[pos]+'. Real ranges vary by game.'
+  }
+ }else if(l===1&&t===1){
+  let flush=pick([true,false]),good=[]
+  do{
+   pack=shuffle(deck);h=pack.slice(0,2);b=pack.slice(2,pick([5,6]))
+   let known=h.concat(b),su=pick(h)[1],rs=known.map(rank)
+   if(flush){
+    good=known.filter(c=>c[1]===su).length===4?deck.filter(c=>c[1]===su&&!known.includes(c)):[]
+   }else good=straight(rs)?[]:deck.filter(c=>!known.includes(c)&&straight([...rs,rank(c)]))
+  }while(!good.length)
+  let count=good.length,unseen=50-b.length,prob=pick([true,false])
+  headline=flush?'Flush draw':'Straight draw'
+  prompt=(prob?'What is the chance':'How many unseen cards')+(prob?' of making a ':' complete a ')+(flush?'flush':'straight')+' on the next card?'
+  answer=prob?pct(count/unseen):String(count);opts=numbers(answer,[3,4,5,6,8,9,12,15].map(x=>prob?pct(x/unseen):String(x)))
+  why='Completing cards · '+good.join(' ')+'. '+count+' of '+unseen+' unseen = '+pct(count/unseen)+'. Completing the draw does not guarantee a win.'
+ }else if(l===1||t===2){
+  let eq=pick([.1,.15,.2,.25,.3,.35,.4,.45,.55]),ev=eq*(pot+2*bet)-bet
+  headline='Pot $'+pot+' · bet $'+bet;note='Pot before bet · heads-up all-in'
+  if(l===1&&t===2){
+   prompt='What equity breaks even on a call?';answer=pct(price);opts=numbers(answer,percentages)
+  }else{
+   note+=' · '+pct(eq)+' equity'
+   if(l===1){
+    if(Math.abs(ev)<.001)return make(l,t)
+    prompt='Call or fold for higher expected value?';opts=['Call','Fold'];answer=ev>0?'Call':'Fold'
+   }else{
+    prompt='What is the expected net value of calling relative to folding?';answer=cash(ev);opts=numbers(answer,[-bet,-bet/2,0,bet,bet/2,ev-bet,ev+bet,ev+5].map(cash))
+   }
+  }
+  why='Final pot $'+(pot+2*bet)+'. Break-even = $'+bet+' ÷ $'+(pot+2*bet)+' = '+pct(price)+'.'+(l===1&&t===2?'':' Call EV = '+pct(eq)+' × $'+(pot+2*bet)+' − $'+bet+' = '+cash(ev)+'. Folding is $0 from here.')
+ }else if(t===0){
+  h=pack.slice(0,2);b=pack.slice(2,5)
+  let visible=h.concat(b),a=pick(visible)[0],z=pick([...ranks]),left=deck.filter(c=>!visible.includes(c)),pair=a===z
+  let n=left.filter(c=>c[0]===a).length,m=left.filter(c=>c[0]===z).length
+  headline='Card removal';prompt='How many '+(pair?'pocket '+a+a:'hands containing '+a+' and '+z+' (all suits)')+' combinations can the opponent hold?'
+  answer=String(pair?n*(n-1)/2:n*m);opts=numbers(answer,['0','1','2','3','4','6','8','9','12','16'])
+  why=(pair?n+' cards of rank '+a+' remain. Choose two · '+n+' × '+Math.max(n-1,0)+' ÷ 2':n+' of rank '+a+' × '+m+' of rank '+z)+' = '+answer+'. Remove your cards and the flop first.'
+ }else if(t===1){
+  headline='Pot $'+pot+' · bluff $'+bet;note='River · zero equity if called'
+  prompt='How often must a lone opponent fold for this bluff to break even?'
+  answer=pct(bet/(pot+bet));opts=numbers(answer,percentages)
+  why='Risk ÷ (risk + reward) = $'+bet+' ÷ $'+(pot+bet)+' = '+answer+'. A fold wins the existing pot. A call costs your bet.'
+ }else{
+  let val=pick([4,6,8,10,12,15,18]),bluff=pick([1,2,3,4,5,6,8,10]),eq=bluff/(val+bluff)
+  if(Math.abs(eq-price)<1e-6)return make(l,t)
+  headline='Pot $'+pot+' · river bet $'+bet
+  note='Pot before bet · '+val+' value combos · '+bluff+' bluffs'
+  prompt='You beat only bluffs. All combos are equally likely. Call or fold?'
+  opts=['Call','Fold'];answer=eq>price?'Call':'Fold'
+  why='Bluff frequency = '+bluff+' ÷ '+(val+bluff)+' = '+pct(eq)+'. You need $'+bet+' ÷ $'+(pot+2*bet)+' = '+pct(price)+'. '+(eq>price?'Enough bluffs to call.':'Too few bluffs to call.')
+ }
+ return {l,t,h,b,v,note,headline,prompt,answer,opts:shuffle(opts),why}
+}
+function cards(a,start=-1){
+ return '<div class="cards">'+a.map((c,i)=>{
+ const tag=start<0?'div':'button'
+ return '<'+tag+' class="card '+(!c?'slot':suits.indexOf(c[1])%3?'red':'')+'" '+(start<0?'':'onclick="editCard('+(start+i)+')" aria-label="Change '+(c||'empty board slot')+'"')+'>'+(c?(c[0]==='T'?'10':c[0])+'<span>'+c[1]+'</span>':'+')+'</'+tag+'>'
+ }).join('')+'</div>'
+}
+function layout(h,b,v,edit=false){
+ return (b.length?'<small>Board</small>'+cards(b,edit?4:-1):'')+'<div class="twins"><div><small>You</small>'+cards(h,edit?0:-1)+'</div>'+(v.length?'<div><small>Opponent</small>'+cards(v,edit?2:-1)+'</div>':'')+'</div>'
+}
+function face(x){
+ return '<div class="felt">'+(x.h.length?layout(x.h,x.b,x.v):'<div class="line">♠  ♥  ♣  ♦</div>')+'<h2>'+x.headline+'</h2>'+(x.note?'<div class="line">'+x.note+'</div>':'')+'<p>'+x.prompt+'</p></div>'
+}
+let deal=['A♠','K♠','Q♦','Q♣','Q♠','7♠','2♥'],slot
+function equity(a){
+ let [h,v,b]=[a.slice(0,2),a.slice(2,4),a.slice(4)],left=deck.filter(c=>!a.includes(c))
+ let w=0,t=0,n=0
+ function run(extra){
+ let board=b.concat(extra),diff=compare(best(h.concat(board)).score,best(v.concat(board)).score)
+ n++;if(diff>0)w++;else if(!diff)t++
+ }
+ if(b.length===5)run([])
+ else left.forEach((c,i)=>{if(b.length===4)run([c]);else for(let j=i+1;j<left.length;j++)run([c,left[j]])})
+ return {w,t,n}
+}
+function changeStreet(n){
+ if(n>deal.length)deal.push(...shuffle(deck.filter(c=>!deal.includes(c))).slice(0,n-deal.length))
+ else deal=deal.slice(0,n)
+ render()
+}
+function editCard(i){
+ slot=Math.min(i,deal.length)
+ let dlg=$('picker')
+ dlg.innerHTML='<div class="row"><b>'+(['Your hand','Opponent','Board'][slot<2?0:slot<4?1:2])+'</b><button class="link" onclick="$(\'picker\').close()">Close</button></div><div class="grid">'+[...suits].map((s,j)=>[...ranks].reverse().map(r=>'<button class="'+(j%3?'red':'')+'" '+(deal.includes(r+s)?'disabled':'')+' onclick="replaceCard('+deck.indexOf(r+s)+')">'+(r==='T'?'10':r)+s+'</button>').join('')+'<span></span>').join('')+'</div>'
+ dlg.showModal()
+}
+function replaceCard(i){$('picker').close();deal[slot]=deck[i];render()}
+function labPage(){
+ let h=deal.slice(0,2),v=deal.slice(2,4),b=deal.slice(4),hero=best(h.concat(b)),villain=best(v.concat(b)),{w,t,n}=equity(deal)
+ return '<div class="row"><small>'+['Flop','Turn','River'][b.length-3]+' · heads-up</small><button class="link" onclick="deal=shuffle(deck).slice(0,7);render()">New deal ↻</button></div><div class="felt">'+layout(h,b.concat(Array(5-b.length).fill(null)),v,true)+'<p>Tap a card to change it</p></div><div class="pair" style="margin:12px 0">'+['Flop','Turn','River'].map((s,i)=>'<button class="'+(i+3===b.length?'active':'')+'" onclick="changeStreet('+(7+i)+')">'+s+'</button>').join('')+'</div><div class="panel center"><h2>'+(n===1?w?'You win':t?'Split pot':'Opponent wins':'Your equity · '+pct((w+t/2)/n))+'</h2><div class="stats">'+[['Win',w],['Tie',t],['Lose',n-t-w]].map(([label,k])=>'<div><strong>'+pct(k/n)+'</strong><small>'+label+' · '+k+'</small></div>').join('')+'</div><p>'+(n===1?'Final five cards per player':n+' possible boards · ties count half')+'</p></div><div class="panel"><h3>Best five right now</h3><p><b>You · '+hero.type+'</b><br>'+hero.text+'</p><p><b>Opponent · '+villain.type+'</b><br>'+villain.text+'</p></div><footer>Both hands are known. Advancing deals random missing cards. Going back clears later cards.</footer><dialog id="picker"></dialog>'
+}
+const guide=[
+`<h2>Basic · Read the cards</h2><div class="panel"><h3>Two private, five shared</h3><p>Everyone gets two private cards. The flop adds three shared cards, the turn adds one and the river adds one. At showdown choose the best five, using zero, one or both private cards.</p><b>Strongest to weakest</b><ol>${types.slice().reverse().map((v,i)=>'<li>'+v+' · '+['five consecutive, same suit','four of one rank','three of one rank plus a pair','five in one suit','five consecutive ranks','three matching ranks','two distinct pairs','two matching ranks','no made combination'][i]+'</li>').join('')}</ol><p>A royal flush is the highest straight flush. An ace can be high or low in A–2–3–4–5. Compare matching groups first, then remaining cards from highest down. For two full houses compare the triples first. Suits never decide a tie.</p></div>
+<div class="panel"><h3>Position at a six-seat table</h3><p><b>Before the flop</b><br>UTG → HJ → CO → BTN → SB → BB</p><p><b>After the flop</b><br>SB → BB → UTG → HJ → CO → BTN</p><p>Under the gun, hijack, cutoff, button, small blind and big blind. Skip folded seats. Acting later means more information.</p></div><div class="panel"><h3>Read the shorthand</h3><p>T is ten. AA is a pair of aces. AKs means ace-king in one suit and AKo means different suits. Write the higher rank first.</p></div>`,
+`<h2>Medium · Price the call</h2><div class="panel"><h3>First in, six seats</h3><p>A simplified practice chart for 100 big blinds (BB) when everyone before you folds. Open-raise listed hands and fold the rest. Opponent tendencies, stack sizes and rake can change actual decisions.</p>${opening.map((s,i)=>'<p><b>'+seats[i]+'</b><br>'+s+'</p>').join('')}<p>77+ includes all pairs from sevens through aces. AJs+ keeps the ace and includes AJ, AQ and AK suited. A hand without + stands alone.</p></div>
+<div class="panel"><h3>Count the next card</h3><p>Subtract all visible cards from 52. There are 47 unseen after the flop and 46 after the turn. A four-flush needs one of nine more cards of its suit. A straight draw often has four or eight completing cards. Count each card once.</p><p>Chance on the next card = completing cards ÷ unseen cards. A completed draw can still lose.</p></div>
+<div class="panel"><h3>Call ÷ final pot</h3><p>Equity is your expected share of the pot, including split pots. If the pot starts at $60 and the opponent bets $30, your $30 call makes $120. You need 25% equity to break even.</p><p>For the all-in drills, call above the threshold and fold below it. Exact ties have equal value. Percentages display to the nearest tenth of a point.</p></div>`,
+`<h2>Advanced · Think in ranges</h2><div class="panel"><h3>Blockers remove combinations</h3><p>Start with four of each rank. Remove your cards and the board. For two different ranks, multiply the remaining counts. With an ace and king visible, AK has 3 × 3 = 9 combinations.</p><p>For a pair, choose two of the n remaining cards. Use n × (n − 1) ÷ 2. Three remaining queens give three possible QQ hands.</p></div>
+<div class="panel"><h3>Risk versus reward</h3><p>A zero-equity river bluff risking $40 to win $80 breaks even if the opponent folds $40 ÷ ($80 + $40) = 33.3% of the time. A call uses a different denominator. It includes the call itself.</p><p><b>Call EV</b> = equity × final pot − cost to call. Calling $40 into an $80 pot after a $40 bet with 30% equity gives 0.30 × $160 − $40 = +$8. Folding is worth zero from this point.</p></div>
+<div class="panel"><h3>Bluff catching</h3><p>Assume you beat every bluff and lose to every value hand. If each combination is equally likely, divide bluffs by total combinations. Against a half-pot bet you need 25%. Four bluffs and eight value hands give 33.3%, enough to call.</p><p>These drills supply the opponent’s mix. In a real hand you have to estimate it.</p></div>`]
+function read(){try{return JSON.parse(localStorage.getItem('feltPoker1'))}catch{return null}}
+const data=read()||{level:0,stats:levels.map(()=>({n:0,c:0,streak:0,best:null,miss:{}}))}
+let level=data.level,tab=0,topicFilter=-1,q=null,choice=null,exam=null,results=[],chosen=0,saved=true
+const state=()=>data.stats[level],active=()=>tab===1&&exam&&results.length<20
+function persist(){data.level=level;try{localStorage.setItem('feltPoker1',JSON.stringify(data))}catch{saved=false}}
+function id(x){return [x.l,x.t,x.headline,x.prompt,x.h,x.b,x.v,x.note,x.l===0&&x.t===2?x.opts.slice().sort():null].join("|")}
+function practice(){
+ const misses=Object.values(state().miss)
+ if(topicFilter===4&&!misses.length)topicFilter=-1
+ let next
+ for(let i=0;i<10;i++){
+  next=topicFilter===4?pick(misses):make(level,topicFilter<0?pick(range(4)):topicFilter)
+  if(!q||id(q)!==id(next))break
+ }
+ q=next;choice=null;render()
+}
+function go(i){
+ if(tab===i)return
+ if(active()&&!confirm('Leave this unfinished test?'))return
+ let was=tab;tab=i;exam=null
+ if(tab===0&&was===1)practice();else render()
+ scrollTo(0,0)
+}
+function selectLevel(i){
+ if(active()||level===i)return
+ level=i;topicFilter=-1;exam=null;persist();practice();scrollTo(0,0)
+}
+function startTest(){
+ results=[];exam=[]
+ for(const t of shuffle(range(20).map(i=>i%4))){
+  let x
+  do{x=make(level,t)}while(exam.some(o=>id(o)===id(x)))
+  exam.push(x)
+ }
+ q=exam[0];choice=null;render();scrollTo(0,0)
+}
+function answerAt(i){
+ if(choice!==null||tab===1&&!active()||tab>1)return
+ const s=state(),v=q.opts[i],ok=v===q.answer
+ if(ok)delete s.miss[id(q)];else s.miss[id(q)]=q
+ if(tab===0){s.n++;s.c+=+ok;s.streak=ok?s.streak+1:0;choice=v}
+ else{
+  results.push({q,v,ok})
+  if(results.length<20)q=exam[results.length]
+  else s.best=Math.max(s.best||0,results.filter(x=>x.ok).length)
+ }
+ persist();render()
+}
+function ask(){
+ const right=choice===q.answer
+ return face(q)+(choice===null?'<div class="answers">'+q.opts.map((v,i)=>'<button onclick="answerAt('+i+')">'+v+'</button>').join('')+'</div>':'<div class="panel"><h3 class="'+(right?'good':'bad')+'">'+(right?'Correct · ':'Answer · ')+q.answer+'</h3><p>'+(right?'':'You chose '+choice+'. ')+q.why+'</p><button class="primary" onclick="practice()">Next question →</button></div>')
+}
+function stats(){
+ const s=state()
+ return '<div class="stats">'+[[s.c+' / '+s.n,'Correct'],[s.n?Math.round(s.c*100/s.n)+'%':'—','Accuracy'],[s.streak,'Streak']].map(([n,k])=>'<div><strong>'+n+'</strong><small>'+k+'</small></div>').join('')+'</div>'
+}
+function testPage(){
+ let s=state()
+ if(!exam)return '<div class="panel center"><small>'+levels[level]+' test</small><div class="score">20 questions</div><h2>Five per topic</h2><p>'+topics[level].join(' · ')+'</p><p>Each tap locks in your answer. See your score and explanations at the end.</p><button class="primary" onclick="startTest()">Start test</button><p>Best score · '+(s.best===null?'No tests yet':s.best+' / 20')+'</p></div>'
+ if(active())return '<div class="row"><small>'+topics[level][q.t]+'</small><b>'+(results.length+1)+' / 20</b></div>'+ask()+'<progress value="'+results.length+'" max="20"></progress>'
+ const misses=results.filter(a=>!a.ok)
+ return '<div class="panel center"><small>'+levels[level]+' score</small><div class="score">'+(20-misses.length)+' / 20</div>'+topics[level].map((t,i)=>'<div class="row">'+t+'<b>'+results.filter(a=>a.ok&&a.q.t===i).length+' / 5</b></div>').join('')+(misses.length?'<button class="primary" onclick="topicFilter=4;go(0)">Practice saved misses</button>':'<h2 class="good">Perfect score</h2>')+'<button class="link" onclick="startTest()">Take another test</button></div>'+misses.map(({q:x,v})=>'<div class="panel"><small>'+topics[level][x.t]+'</small>'+face(x)+'<p>You chose '+v+'. <b>Answer · '+x.answer+'</b></p>'+x.why+'</div>').join('')
+}
+function render(){
+ $('tabs').innerHTML=['Practice','Test','Table','Guide'].map((s,i)=>'<button aria-pressed="'+(i===tab)+'" class="'+(i===tab?'on':'')+'" onclick="go('+i+')">'+s+'</button>').join('')
+ $('tiers').style.display=tab===2?'none':'flex'
+ $('tiers').innerHTML=levels.map((s,i)=>'<button aria-pressed="'+(i===level)+'" class="'+(i===level?'on':'')+'" '+(active()?'disabled':'')+' onclick="selectLevel('+i+')">'+s+'</button>').join('')
+ const count=Object.keys(state().miss).length
+ $('app').innerHTML=(tab===2?labPage():tab===1?testPage():tab===3?guide[level]+'<div class="panel"><details><summary>Table assumptions & sources</summary><p>Six seats for position drills. The opening chart is a simplified teaching model. Money decisions ignore rake and tournament effects.</p><a target="_blank" rel="noopener" href="https://www.pokerstars.com/poker/learn/lesson/poker-hand-rankings/">Hand rankings ↗</a> · <a target="_blank" rel="noopener" href="https://www.pokerstars.com/poker/learn/lesson/pot-odds/">Pot odds ↗</a></details></div><button class="primary" onclick="go(0)">Back to practice</button>':
+ '<div class="row"><select aria-label="Practice topic" onchange="topicFilter=+this.value;practice()">'+['Mixed drills',...topics[level],'My misses ('+count+')'].map((s,i)=>'<option value="'+(i-1)+'" '+(topicFilter===i-1?'selected ':'')+(i===5&&!count?'disabled':'')+'>'+s+'</option>').join('')+'</select><button class="link" onclick="go(3)">Quick rules ↗</button></div>'+ask()+stats())+(saved?'':'<footer>Storage unavailable. Scores last this session only.</footer>')
+}
+q=make(0,0,true)
+if(level||state().n)practice();else render()
+</script></body></html>
