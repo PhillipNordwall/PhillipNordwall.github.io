@@ -1,0 +1,65 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name=theme-color content="#091c1c"><meta name=apple-mobile-web-app-capable content=yes><title>Felt 21 • Blackjack Trainer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091c1c;color:#fff8e7;font:16px system-ui;--g:#f1ca83;--m:#a4bfba}main{max-width:560px;margin:auto;padding: max(12px,env(safe-area-inset-top)) 15px max(20px,env(safe-area-inset-bottom))}header,nav,.row,.stats,.moves{display:flex;align-items:center;justify-content:space-between;gap:7px}header{padding:4px 3px 15px}strong,h1{font:bold 30px Georgia;margin:0}em,a,b{color:var(--g)}em{font-style:normal}small,.tag{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--m)}button,select{font:inherit;color:inherit;background:#183334;border:1px solid #335150;border-radius:13px;min-height:46px;font-weight:650;touch-action:manipulation;cursor:pointer}button:active{transform:scale(.97)}nav{background:#041515;padding:4px;border-radius:15px}nav button{background:none;border:0;flex:1;color:var(--m);min-height:40px;font-size:15px}nav .on{background:#254544;color:white;box-shadow:0 1px 4px #0004}.row{margin:13px 0;font-size:14px}select{padding:0 8px;min-height:39px}button.link{background:none;border:0;color:var(--g);font-size:14px;min-height:38px}
+.table{isolation:isolate;position:relative;overflow:hidden;border:1px solid #47796a;border-radius:24px;background:radial-gradient(ellipse at center,#17634e,#0e493c 68%,#0b372f);box-shadow:inset 0 0 32px #00171055;display:grid;justify-items:center;padding:14px 0;gap:8px;--w:clamp(62px,min(23vw,11svh),106px)}
+.table:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.14;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='155' height='155'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h155v155H0z'/%3E%3C/svg%3E")}
+.arc{position:absolute;width:100%;height:24%;top:35%;z-index:-1}.table small{color:#d2eadc}.cards{display:flex;padding:3px 0 5px}.dealer{font-size:.84em;--w:clamp(53px,min(19vw,9svh),85px)}.card{font-size:calc(var(--w)*.24);position:relative;width:var(--w);aspect-ratio: .71;background:#fffdf5;color:#162428;border-radius:9%;box-shadow:0 3px 6px #00151166,0 1px #bbbaa9;transform:rotate(-6deg);font-weight:750;line-height:1;text-align:center}.card+.card{transform:rotate(6deg);margin-left:calc(var(--w)*-.12)}.card i{position:absolute;top:5%;left:5%;font-style:normal;letter-spacing:-.05em}.card i:last-child{inset:auto 5% 5% auto;transform:rotate(180deg)}.card span{font:2.25em Georgia;position:absolute;inset:0;display:grid;place-items:center}.red{color:#c5383b}.back{border:4px solid ivory;background:repeating-linear-gradient(45deg,transparent 0 5px,#efce8d66 5px 6px),repeating-linear-gradient(-45deg,#153e50 0 5px,#efce8d66 5px 6px);outline:1px solid #edce90;outline-offset:-8px}.back span{color:#ffe3a6;font-size:1.5em;text-shadow:0 0 10px black}.mid{color:#f3d296;font:19px Georgia;display:flex;align-items:center;gap:9px}.mid:before,.mid:after{content:'◆';font-size:8px}.moves button{flex:1;padding:0;min-height:67px}.moves i{display:block;font:600 21px system-ui;color:var(--g);margin-bottom:3px}.moves button:disabled{opacity:.43;cursor:default}.primary{background:var(--g);color:#142522;width:100%;border:0;min-height:51px}.stats{margin:18px 0 10px;text-align:center}.stats div{flex:1;border-right:1px solid #274040}.stats div:last-child{border:0}.stats b{display:block;font-size:21px;color:#fff8e7}.foot{text-align:center;font-size:12px;color:var(--m);margin:15px 0}.panel{padding:16px;background:#122e2c;border:1px solid #294844;border-radius:16px;margin:14px 0;line-height:1.45}.panel p{margin:6px 0 12px;color:#d3e4df;font-size:15px}.good{color:#84e5b2}.bad{color:#ffae9e}h1{margin-top:22px}h2{margin:0;font: bold 21px Georgia}summary{cursor:pointer}progress{accent-color:var(--g);width:100%}.center{text-align:center}.big{font:52px Georgia;color:var(--g);margin:16px}button:focus-visible{outline:3px solid white}@media(max-height:730px){.table{gap:5px;padding:10px 0}header{padding-bottom:8px}.row,.stats{margin:7px 0}.moves button{min-height:58px}}
+</style>
+<main><header><strong><em>♠</em> Felt <em>21</em></strong><small>Blackjack trainer</small></header><nav id=nav></nav><section id=app aria-live=polite></section><div class=foot>6 decks · Stand on soft 17 · Double after split · No surrender</div></main>
+<script>
+const $=id=>document.getElementById(id), names={H:'Hit',S:'Stand',D:'Double',P:'Split'},types=['All hands','Hard totals','Soft totals','Pairs','My misses'],face=x=>x===11?'A':x, pick=a=>a[Math.floor(Math.random()*a.length)]
+function rule([a,b,d]){
+const t=a+b, result=(m,r)=>[m,r]
+if(a===b){
+if(a===11||a===8)return result('P','Always split aces and eights.')
+if(a===10)return result('S','Keep your 20. Never split tens.')
+if(a===9)return result([7,10,11].includes(d)?'S':'P','Split nines against 2–6, 8 or 9. Stand against 7, 10 or ace.')
+if(a===5)return result(d<=9?'D':'H','Play fives as hard 10. Double against 2–9, otherwise hit.')
+let l=a===4?5:2,h=a===4||a===6?6:7
+return result(d>=l&&d<=h?'P':'H','Split '+a+'s against '+l+'–'+h+'. Otherwise hit.')
+}
+if(a===11){
+if(t>=19)return result('S','Stand on soft 19 or higher.')
+if(t===18)return result(d>=3&&d<=6?'D':d>=9?'H':'S','Soft 18 doubles against 3–6, hits against 9, 10 or ace, and stands against 2, 7 or 8.')
+let l=5-Math.floor((b-2)/2)
+return result(d>=l&&d<=6?'D':'H','Soft '+t+' doubles against '+l+'–6. Hit against everything else.')
+}
+if(t<=8)return result('H','Hit through hard 8. One more card cannot bust you.')
+if(t<=11){let l=t===9?3:2,h=t===9?6:t-1;return result(d>=l&&d<=h?'D':'H','Double hard '+t+' against '+l+'–'+h+'. Otherwise hit.')}
+if(t>=17)return result('S','Stand on hard 17 or more.')
+let l=t===12?4:2
+return result(d>=l&&d<=6?'S':'H','Stand on '+(t===12?'12 only against 4–6':'13–16 against 2–6')+'. Otherwise hit.')
+}
+let pool=[]
+for(let a=2;a<=11;a++)for(let b=2;b<=a;b++)if(a+b!==21)for(let d=2;d<=11;d++)pool.push([a,b,d])
+const kind=([a,b])=>a===b?3:a===11?2:1,label=([a,b])=>a===b?'Pair of '+face(a)+'s':(a===11?'Soft ':'Hard ')+(a+b),key=q=>[kind(q),q[0]+q[1],q[2]].join('-')
+let state={n:0,c:0,streak:0,miss:{},best:null},mode=0,focusId=0,q=[10,6,10],feedback='',quiz=null,history=[],cards='',last=''
+try{Object.assign(state,JSON.parse(localStorage.feltV1||'{}'))}catch{}
+function save(){try{localStorage.feltV1=JSON.stringify(state)}catch{}}
+function card(x){let s=pick(['♠','♥','♦','♣']),v=face(x),i='<i>'+v+'<br>'+s+'</i>';return '<div class="card '+('♥♦'.includes(s)?'red':'')+'">'+i+'<span>'+s+'</span>'+i+'</div>'}
+function deal(x){q=x;feedback='';cards='<div class=table><small>Dealer shows '+face(q[2])+'</small><div class="cards dealer">'+card(q[2])+'<div class="card back"><span>♠</span></div></div><svg class=arc viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M-10 4 Q200 125 410 4 M-10 9 Q200 130 410 9" stroke="#e6c383" opacity=".55" fill="none"/></svg><div class=mid>'+label(q)+'</div><div class=cards>'+card(q[0])+card(q[1])+'</div><small>Your hand</small></div>'}
+function randomHand(f){if(f===4)return pick(Object.values(state.miss));let k=f||pick([1,1,2,3]);return pick(pool.filter(x=>kind(x)===k))}
+function next(){if(focusId===4&&!Object.keys(state.miss).length)focusId=0;let x;for(let i=0;i<15;i++){x=randomHand(focusId);if(key(x)!==key(q))break}deal(x);render()}
+function switchTo(m){if(mode===1&&quiz&&history.length<20&&m!==1&&!confirm('Leave this unfinished test?'))return;if(m===mode)return;mode=m;quiz=null;if(m===0)next();else render();scrollTo(0,0)}
+function start(){quiz=[];history=[];while(quiz.length<20){let x=randomHand(0);if(!quiz.some(y=>key(y)===key(x)))quiz.push(x)}deal(quiz[0]);render()}
+function answer(m){if(feedback)return;let [right,r]=rule(q),ok=m===right
+if(ok)delete state.miss[key(q)];else state.miss[key(q)]=q
+if(mode===1){history.push({q,m,ok});if(history.length<20)deal(quiz[history.length]);else state.best=Math.max(state.best||0,history.filter(x=>x.ok).length)}
+else{state.n++;state.c+=+ok;state.streak=ok?state.streak+1:0;feedback='<div class=panel><h2 class='+(ok?'good>Correct · ':'bad>Choose ')+names[right]+'</h2><p>'+r+'</p><button class=primary onclick="next()">Next hand →</button></div>'}
+save();render()}
+const stats=(...rows)=>'<div class=stats>'+rows.map(([a,b])=>'<div><b>'+a+'</b><small>'+b+'</small></div>').join('')+'</div>'
+function moves(){return '<div class=moves>'+Object.keys(names).map((m,i)=>'<button '+(m==='P'&&kind(q)!==3?'disabled':'')+' onclick="answer(\''+m+'\')"><i>'+['＋','−','×2','⑂'][i]+'</i>'+names[m]+'</button>').join('')+'</div>'}
+function test(){if(!quiz)return '<div class="panel center"><div class=big>20 hands</div><h2>Test your recall</h2><p>Mixed hard totals, soft totals and pairs. Each tap locks in your answer. Review the rules and your misses at the end.</p><button class=primary onclick="start()">Start test</button><p>Best score here · '+(state.best===null?'No tests yet':state.best+' / 20')+'</p></div>'
+if(history.length<20)return '<div class=row>Hand '+(history.length+1)+' of 20 <small>Test</small></div>'+cards+'<div class=row>What’s your move?</div>'+moves()+'<progress max=20 value='+history.length+'></progress>'
+let misses=history.filter(x=>!x.ok)
+return '<div class="panel center"><div class=big>'+(20-misses.length)+' / 20</div><h2>'+(misses.length?'Review your misses':'Perfect recall')+'</h2><p>Best here · '+state.best+' / 20</p>'+(misses.length?'<button class=primary onclick="focusId=4;switchTo(0)">Practice saved misses</button>':'')+'<button class=link onclick="start()">Take another test</button></div>'+misses.map(({q,m})=>'<div class=panel><b>'+label(q)+' vs '+face(q[2])+'</b><p>You chose '+names[m]+'. Best move: '+names[rule(q)[0]]+'.</p>'+rule(q)[1]+'</div>').join('')}
+function render(){let count=Object.keys(state.miss).length
+$('nav').innerHTML=['Practice','Test','Guide'].map((t,i)=>'<button class="'+(mode===i?'on':'')+'" onclick="switchTo('+i+')">'+t+'</button>').join('')
+$('app').innerHTML=mode===2?guide:mode===1?test():'<div class=row><select aria-label="Practice category" onchange="focusId=+this.value;next()">'+types.map((t,i)=>'<option value='+i+' '+(focusId===i?'selected ':'')+(i===4&&!count?'disabled':'')+'>'+t+(i===4?' ('+count+')':'')+'</option>').join('')+'</select><button class=link onclick="switchTo(2)">Quick rules ↗</button></div>'+cards+(feedback||'<div class=row><strong style="font-size:21px">Your move</strong><small>Practice</small></div>'+moves())+stats([state.c+' / '+state.n,'Correct'],[state.n?Math.round(100*state.c/state.n)+'%':'—','Accuracy'],[state.streak,'Streak'])}
+const guide=`<h1>Pairs → Soft → Hard</h1><p>Check for a split first. An ace worth 11 makes a hand soft. Everything else is hard.</p>
+<div class=panel><h2>1 · Pairs</h2><p><b>Always split A and 8. Never split 5 or 10.</b> Play 5s as 10 and stand on 20.</p>Split 2s, 3s and 7s against 2–7.<br>Split 4s against 5–6.<br>Split 6s against 2–6.<br>Split 9s against 2–6 and 8–9.<p>Otherwise hit, except stand with 9s.</p></div>
+<div class=panel><h2>2 · Soft totals</h2><p><b>Remember 5, 4, 3. Stop at 6.</b> As the hand gets stronger, start doubling one dealer rank earlier.</p>13–14 → double against 5–6<br>15–16 → double against 4–6<br>17–18 → double against 3–6<p>Otherwise hit through soft 17. With soft 18, stand against 2, 7 or 8 and hit against 9, 10 or ace. Stand on 19+.</p></div>
+<div class=panel><h2>3 · Hard totals</h2><p><b>13–16 stands against 2–6. For 12, narrow it to 4–6.</b> Hit against everything else in that range.</p>8 or less → hit<br>9 → double against 3–6<br>10 → double against 2–9<br>11 → double against 2–10<br>17 or more → stand<p>Hit when the double doesn’t apply.</p></div>
+<div class=panel><details><summary>Moves and table rules</summary><p>Hit takes a card. Stand ends your turn. Double doubles your wager for exactly one more card. Split separates a pair into two hands with an equal second wager.</p><p>First decisions only. Six decks, US peek, dealer stands on soft 17, double any two cards including after splitting, no surrender. Tens represent all ten-value cards. Decline insurance. Drills mix categories for learning. They don’t simulate deal frequencies or winnings.</p><a href="https://wizardofodds.com/games/blackjack/strategy/4-decks/" target="_blank" rel=noopener>Strategy reference ↗</a></details></div><p>Practice scores stay in this browser when storage is available. A correct answer clears that situation from My misses.</p><button class=primary onclick="switchTo(0)">Practice a hand</button>`
+deal(q);render()
+</script></html>
